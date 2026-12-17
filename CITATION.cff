@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript below."
+title: "dbVisuals: manuscript, figures and benchmark results"
+authors:
+  - family-names: Rizvanov
+    given-names: Timur
+  - family-names: Ruiz
+    given-names: Edward C.
+  - family-names: Dries
+    given-names: Ruben
+preferred-citation:
+  type: unpublished
+  title: "dbVisuals: interactive, database-backed visualization of spatial omics data in R"
+  authors:
+    - family-names: Rizvanov
+      given-names: Timur
+    - family-names: Ruiz
+      given-names: Edward C.
+    - family-names: Dries
+      given-names: Ruben
+  year: 2026
+  url: https://github.com/drieslab/dbVisuals-paper
+  notes: "Timur Rizvanov and Edward C. Ruiz contributed equally as co-first authors."
