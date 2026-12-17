@@ -1,0 +1,16 @@
+{
+  "source": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/mosaicgl/transcripts.parquet",
+  "source_bytes": 10104553914,
+  "source_mtime": "2026-05-26T18:05:53-0400",
+  "filters": "cell_id IS NOT NULL AND cell_id <> 'UNASSIGNED' AND qv >= 20 AND is_gene",
+  "duckdb_version": "1.5.1",
+  "elapsed_s": 4.99844694137573,
+  "output": "atera_cell_transcript_summary.parquet",
+  "output_md5": "85d5db3ae2fafbfdce49bf60c104d837",
+  "cells": 170055,
+  "transcripts": 501379837,
+  "n_transcripts_min": 2,
+  "n_transcripts_median": 2116,
+  "n_transcripts_max": 26078,
+  "created_utc": "2026-09-15T05:57:30Z"
+}

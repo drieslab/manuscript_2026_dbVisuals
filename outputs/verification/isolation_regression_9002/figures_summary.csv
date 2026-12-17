@@ -1,0 +1,3 @@
+method,n_points,n,mean_build_ms,mean_save_ms,mean_render_ms,mean_total_ms,median_total_ms,iqr_total_ms,min_total_ms,max_total_ms,mean_payload_bytes,payload_artifact,n_planned,n_ok,n_failed,n_skipped
+ggplot2,5000000,5,7.400000000000162,NA,12564.2,12571.6,11877,366.99999999999454,11573.999999999998,15562.000000000002,1487398.4,png,5,5,0,0
+rdeckgl,5000000,5,11561,46104.200000000004,13918.859999990464,71584.05999999047,72285,2509.900000035763,67822.19999998808,74613,241603533.4,html,5,5,0,0

@@ -1,0 +1,27 @@
+{
+  "checked_utc": "2026-09-20T18:18:27.732882+00:00",
+  "packages": {
+    "rDeckgl": {
+      "cran_version": "0.2.0",
+      "cran_published": "2026-09-20 02:30:31 UTC",
+      "cran_tarball_sha256": "5cd64456f09a6b07e66cd969d5e9394dda7cbfa22d46c8de83d41357dc26c1da",
+      "evaluated_version": "0.2.0",
+      "checkout_commit": "237ca22e4928d878b4a7513a3ca859662c26953e",
+      "checkout_sources_clean": true,
+      "files_compared": 18,
+      "differing_files": [],
+      "identical": true
+    },
+    "rMosaic": {
+      "cran_version": "0.2.0",
+      "cran_published": "2026-09-20 02:30:24 UTC",
+      "cran_tarball_sha256": "6318fed73bc3dbf6df89f37658e3befc3f1bbb501f621dcb024159e938fe7a42",
+      "evaluated_version": "0.2.0",
+      "checkout_commit": "68008c656fe5ca38c15185ae61310d530108f590",
+      "checkout_sources_clean": true,
+      "files_compared": 12,
+      "differing_files": [],
+      "identical": true
+    }
+  }
+}

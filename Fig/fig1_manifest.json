@@ -1,0 +1,21 @@
+{
+  "figure_md5": "2620bb5d1ec0a0e431448ea2788b13ef",
+  "source_md5": "37423161d30c36eafa68b924ab5605a8",
+  "inputs": {
+    "outputs/package_benchmarks/points/figures_raw.csv": "335957c30f0939f065d21ca6a3849f87",
+    "outputs/package_benchmarks/points_5m/figures_raw.csv": "9afec4dde79baeb0eb809d68c21177c8",
+    "outputs/package_benchmarks/points_large/figures_raw.csv": "5e2544eac59c5174ae211657f9574d07",
+    "outputs/package_benchmarks/memory/memory_raw.csv": "c2ebcf340444ced91828d712c63c7811",
+    "outputs/package_benchmarks/linked_selection/linked_selection_raw.csv": "a2e6aa5feb226acfa030fb5aa1a80917",
+    "outputs/examples/panel_b_points.csv": "f16c4580583c7f16c183a7b7aed0a6e0",
+    "outputs/examples/atera_cell_summary/atera_cell_transcript_summary.parquet": "85d5db3ae2fafbfdce49bf60c104d837",
+    "outputs/examples/panels/deckgl_atera_transcripts_clean.png": "4ad6728b84ae046e8012c40cc04909a6",
+    "outputs/examples/panels/deckgl_atera_transcripts.png": "50ca656befc1b0f741006b23716eae58",
+    "outputs/examples/panels/deckgl_atera_transcripts.json": "58f9ab500fd0904db5013bc7f4573e62",
+    "outputs/examples/panels/canvas_dashboard_runtime.png": "361296c914a998090970be9020365890",
+    "outputs/examples/panels/canvas_dashboard_runtime.json": "b9835521a73cf268bb6e3a5d481a7c73",
+    "scripts/capture_canvas_dashboard.mjs": "a1ccc99727fadbe180152df6f19807da",
+    "scripts/build_panel_a.R": "e5c7f0f0d7dcf1453ac7b396bc5e8d5c",
+    "Fig/panelA_architecture.png": "b2101dd39af8860b86b31afc791f4937"
+  }
+}

@@ -1,0 +1,2042 @@
+[
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "failed": false,
+    "manifest_md5": "4690fed2804b5b3e5b2c3483c12a917c",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=10000000 --replicate-id=1 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n10000000_rep1",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:02:33Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "10000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "1",
+      "r_pid": "61055",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "eb03881e69613185970228d595d5e0c0",
+          "bytes": 1026
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "83bfe9534e948fcef9a67e201149432f",
+          "bytes": 856
+        }
+      ],
+      "started_utc": "2026-10-16T06:01:38Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "failed": false,
+    "manifest_md5": "da07184077de4ed79f6b2157e0256a16",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=10000000 --replicate-id=2 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n10000000_rep2",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:03:29Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "10000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "2",
+      "r_pid": "61154",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "131307f2be4ed57f162a37e37315e151",
+          "bytes": 1012
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "805e29ffbe646edf0d8a0e8ff1c2ec67",
+          "bytes": 806
+        }
+      ],
+      "started_utc": "2026-10-16T06:02:34Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "failed": false,
+    "manifest_md5": "60f54d62572fac13b48de860d59d86cb",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=10000000 --replicate-id=3 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n10000000_rep3",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:04:25Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "10000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "3",
+      "r_pid": "61264",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "74c11531f44b23dac9efbf8ce0ae2636",
+          "bytes": 1013
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "3d355ae3d2f9fc52096196975823da87",
+          "bytes": 801
+        }
+      ],
+      "started_utc": "2026-10-16T06:03:30Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 4,
+    "failed": false,
+    "manifest_md5": "6675a73f3fd65ca15d45be2c691248da",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=10000000 --replicate-id=4 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n10000000_rep4",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:05:22Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "10000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "4",
+      "r_pid": "61370",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "ad5c02f37f23da3028b04d9b02f4802b",
+          "bytes": 1025
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "8f15e8dc3a5270db6563d1e1c936a602",
+          "bytes": 816
+        }
+      ],
+      "started_utc": "2026-10-16T06:04:27Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 5,
+    "failed": false,
+    "manifest_md5": "2d25a61ee2db52da7606e839fb032b76",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=10000000 --replicate-id=5 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n10000000_rep5",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:06:18Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "10000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "5",
+      "r_pid": "61483",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "72c19087143bdec136d41d17689e2ed9",
+          "bytes": 1027
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "ef5e41f7ed05cf0313c6e35edb06f2c5",
+          "bytes": 857
+        }
+      ],
+      "started_utc": "2026-10-16T06:05:23Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "failed": false,
+    "manifest_md5": "f1d6341a34b4fd9598bf9c7b89c90324",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=20000000 --replicate-id=1 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n20000000_rep1",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:06:57Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "20000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "1",
+      "r_pid": "61588",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "b8aae29fc54de9b93979a0c06dd0da9a",
+          "bytes": 798
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "e6c9a68c3ff5bd3f4589526d7aa6e6ed",
+          "bytes": 635
+        }
+      ],
+      "started_utc": "2026-10-16T06:06:20Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "failed": false,
+    "manifest_md5": "e2598bc16d28628464323d5bd24a80e9",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=20000000 --replicate-id=2 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n20000000_rep2",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:07:35Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "20000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "2",
+      "r_pid": "61678",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "7433af5883b4e5ee9f962baadfa533a9",
+          "bytes": 809
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "25812493faeaf408d9dc9d9d8dbae2ca",
+          "bytes": 637
+        }
+      ],
+      "started_utc": "2026-10-16T06:06:58Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "failed": false,
+    "manifest_md5": "5b006116f664419de839d5fe3003de83",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=20000000 --replicate-id=3 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n20000000_rep3",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:08:13Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "20000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "3",
+      "r_pid": "61753",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "21a6704274382a4a09d89b7cafd7f000",
+          "bytes": 811
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "06873fef1eb042f43018e647f1777589",
+          "bytes": 648
+        }
+      ],
+      "started_utc": "2026-10-16T06:07:37Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 4,
+    "failed": false,
+    "manifest_md5": "d86339ab9b67baa3a77446b7a0535200",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=20000000 --replicate-id=4 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n20000000_rep4",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:08:52Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "20000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "4",
+      "r_pid": "61840",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "0151eec0a0cd7aa0af695f62342d057f",
+          "bytes": 812
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "1be9faa17bb2d4d0a208bf8880fa5c17",
+          "bytes": 649
+        }
+      ],
+      "started_utc": "2026-10-16T06:08:15Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 5,
+    "failed": false,
+    "manifest_md5": "011c73677c039b941c48c2d4e0d2e7f5",
+    "manifest": {
+      "status": "pilot",
+      "script": "benchmark_figures.R",
+      "command": "/Library/Frameworks/R.framework/Resources/bin/exec/R --no-echo --no-restore --file=benchmarks/point_backends/benchmark_figures.R --args --figure=gpu --replicates=5 --selfcontained=false --timeout=1800 --browser-timeout=600000 --caps=ggplot2:20000000,plotly_webgl:10000000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000 --n=20000000 --replicate-id=5 --isolate-replicates=false --status=pilot --out=benchmarks/point_backends/outputs_package_release_9012_20261016_large_shards/n20000000_rep5",
+      "git_commit": "a7f9170b7645e4ccbe003543a9b19e5f861ea8f8",
+      "git_dirty": false,
+      "created_utc": "2026-10-16T06:09:30Z",
+      "r_version": "R version 4.5.1 (2025-06-13)",
+      "replicates": "5",
+      "n_points": "20000000",
+      "backend_caps": "ggplot2:20000000,plotly_svg:50000,plotly_webgl:10000000,mosaic_svg:50000,mosaic_raster:500000,rdeckgl:5000000,rdeckgl_arrow:20000000,dbvisuals:20000000,vitessce:5000000",
+      "process_isolation": "none",
+      "data_source": "block DuckDB file through one read-only connection, every backend",
+      "point_columns": "x,y",
+      "point_colour": "constant",
+      "deck_view_state": "OrthographicView zoom 6 target 0,0,0",
+      "replicate_id": "5",
+      "r_pid": "61927",
+      "figure": "gpu",
+      "ggplot_dpi": "150",
+      "html_selfcontained": "FALSE",
+      "ggplot_device": "ragg::agg_png",
+      "ragg_version": "1.5.2",
+      "ragg_loaded": "TRUE",
+      "canvas_px": "1280x720",
+      "browser_viewport": "1280x720",
+      "ggplot_point_size_mm": "0.9",
+      "point_diameter_px": "ggplot2:4(measured),plotly_svg:4,plotly_webgl:4,mosaic_svg:4,mosaic_raster:2px-bins,rdeckgl:4,rdeckgl_arrow:4,dbvisuals:4,vitessce:scatterplot-default",
+      "vitessce_input": "obsEmbedding.csv written by DuckDB COPY; vitessceR defaults (Vitessce JS from pinned CDN copies)",
+      "duckdb_memory_limit": "2GB",
+      "files": [
+        {
+          "name": "figures_raw.csv",
+          "md5": "13a0c4df897865e69935a5b9d4bff1a3",
+          "bytes": 836
+        },
+        {
+          "name": "figures_summary.csv",
+          "md5": "19b5c0da5f7674c135b948ced5eab46e",
+          "bytes": 709
+        }
+      ],
+      "started_utc": "2026-10-16T06:08:53Z",
+      "r_gc_mem_grow": "default",
+      "source_files": {
+        "benchmarks/geometry_approaches/benchmark_geometry_approaches.R": "e1842fd79b6a547d4dd19bc55c35768b",
+        "benchmarks/geometry_approaches/plot_geometry_benchmark_results.R": "38ed5450655b437f3d7c9d7583ec7976",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths_breakdown.R": "8f1dca045238eb36574860dc8c417672",
+        "benchmarks/geometry_geoarrow/benchmark_geometry_4paths.R": "d31dc4a055a6aa92b11b3c44534d9c89",
+        "benchmarks/geometry_geoarrow/benchmark_package_geometry.R": "f40769ea17360580a57a9778ae70a7bf",
+        "benchmarks/geometry_geoarrow/benchmark_static_geometry.R": "afdb270dc75d942b65edffa9946e7ff6",
+        "benchmarks/geometry_geoarrow/measure_first_frame_playwright.mjs": "3a907532ed0ba84f7462696198d52e76",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_breakdown_results.R": "19734221e19f2dfba7f3203e92f2b3c9",
+        "benchmarks/geometry_geoarrow/plot_geometry_4paths_results.R": "935a5ed089e7d97b0e8ef60f3650c0e9",
+        "benchmarks/interactivity_fps/benchmark_interactivity.R": "0038b2604566801ae94feb84e98e8302",
+        "benchmarks/interactivity_fps/measure_fps_playwright.mjs": "1f96287c4e65d4ad665689c884c76a58",
+        "benchmarks/interactivity_fps/plot_interactivity_results.R": "2c058ff89779c21f616cb86034fa3981",
+        "benchmarks/lib/browser_assets.mjs": "13901f6713db9cb8c95052b56ae49948",
+        "benchmarks/lib/browser_identity.mjs": "8ab62d27a4a39f1c880562e1c1d47298",
+        "benchmarks/lib/browser_launch.mjs": "6d7c36850a8b7819dbb2f3e60d7c240a",
+        "benchmarks/lib/clock_pair.py": "d3b04fa1e5666c93d1492bd0e50092ea",
+        "benchmarks/lib/deck_render_probe.mjs": "ba53a68bc47fdbad4f2377e5952a3ce6",
+        "benchmarks/lib/query_counter.R": "ed271ce0efca512a81f49baa74d8a661",
+        "benchmarks/lib/run_manifest.R": "640fa2bb49ac82805a5df53f02c1d6a8",
+        "benchmarks/linked_selection/benchmark_linked_selection.R": "b70f5ec1a0774e0460a630847c37f8e3",
+        "benchmarks/linked_selection/linked_selection_app.R": "79e5256491665540a591516b46e4ae49",
+        "benchmarks/linked_selection/measure_linked_selection.mjs": "587a313aae2d8e28a4fcd6be858e5d91",
+        "benchmarks/memory/measure_workflow.R": "dd13da641b09ae33f8024535aa6c4c1d",
+        "benchmarks/memory/memory_monitor.py": "0ab87f3b748eac64bf11a29eabb69f8f",
+        "benchmarks/memory/prepare_points_db.R": "c9c1d2f1a513ffffd94b50f31d324cb4",
+        "benchmarks/memory/run_memory_matrix.py": "69e90f23bf2886400ff82bc99bdddd1c",
+        "benchmarks/performance/compare_rdeckgl_source.R": "fa7ce6c05086709577a322679a5d30d1",
+        "benchmarks/performance/compare_rmosaic_source.R": "f33badc8991470b194e4bf68d209db79",
+        "benchmarks/performance/compare_widget_export.py": "a72300af4349eb19e92c56a10f2c8704",
+        "benchmarks/performance/measure_widget_export.R": "f7d451e0084044410804ae8d96a5541c",
+        "benchmarks/performance/test_compare_widget_export.py": "1181eeb0f5330b6a06093f093c060212",
+        "benchmarks/point_backends/benchmark_e2e.R": "bea5d738eaa03b50fcb640dc6a949f70",
+        "benchmarks/point_backends/benchmark_figures.R": "3021448a0d946e33244b58151342a1e5",
+        "benchmarks/point_backends/benchmark_fps.R": "97397feb799733bea668f9ebb228b230",
+        "benchmarks/point_backends/benchmark_package_payload.R": "7390f8e841859d3831c9e42492d85300",
+        "benchmarks/point_backends/benchmark_visual_backends.R": "5edf59b14ac97c2ddac22b3e55679229",
+        "benchmarks/point_backends/measure_fps.mjs": "a2b210bc87766f18a9c3838f5a17369c",
+        "benchmarks/point_backends/measure_render_playwright.mjs": "4f06709a0532f618b48624219af2971f",
+        "benchmarks/point_backends/measure_render_v2.mjs": "0b489039dd3dae40313ab86b547bc28c",
+        "benchmarks/point_backends/plot_benchmark_results.R": "68b48e0e6fad321f8ba889d3c0bfd815",
+        "benchmarks/run_release_matrix.sh": "abdb3811644b1cbdafd99fae8cf8a042",
+        "benchmarks/setup_cran_packages.R": "e06297a7dfa4dc90fc3e7053cfc6110a",
+        "benchmarks/setup_dbvisuals_source.R": "b3a41e28c905df8d296e8a9f37a5eb61",
+        "benchmarks/setup_rdeckgl_patch.R": "9fc5bd16db42800d069572c58b6808e5",
+        "benchmarks/setup_rmosaic_patch.R": "791193ce45518d5f6a4524923544a409",
+        "benchmarks/setup_vitessce_source.R": "d7386a244c2bcd908b722775063d73dd",
+        "benchmarks/verify/build_endpoint_fixtures.R": "b8a1f8dfdd3b0a6882dc9e80b5b12a61",
+        "benchmarks/verify/build_geometry_rejection_fixture.R": "d4925e7671f6bab38f45872f84abafea",
+        "benchmarks/verify/check_package_run.py": "c44dc83d8cdb8d08de31b120254e7367",
+        "benchmarks/verify/diagnose_geometry_rejection.mjs": "9dbdc979a185637f0ba8790783f4a23d",
+        "benchmarks/verify/run_guarded.py": "026607fea1bab389244370f3e3f927f7",
+        "benchmarks/verify/test_browser_assets.py": "515f0d6552cc94b54d501b221b0b4b61",
+        "benchmarks/verify/test_isolated_points.py": "731b42b67947193db3ab4e21a70dc871",
+        "benchmarks/verify/test_manifest.R": "2b9fb57a8dfc8c8273113a8ce1ac2dba",
+        "benchmarks/verify/test_mosaic_identity.py": "139f8b92662b0b462292aa925f4663f5",
+        "benchmarks/verify/test_render_endpoints.mjs": "f4dbd44066bc86467ffeb0213e6f2468",
+        "benchmarks/verify/verify_point_binding.R": "453a3eef94a5a73c2e7adaf11ddeafe2",
+        "benchmarks/verify/verify_render_endpoint.mjs": "af01d37a942af96829712734a32631cc",
+        "benchmarks/lib/vendor/earcut-worker.min.js": "d0edab7b919e56d1545f7eac6384b9d4",
+        "benchmarks/lib/vendor/geoarrow-LICENSE": "c8d0fb6e861f97d43f321818f893304f",
+        "benchmarks/lib/browser_assets.lock": "3b4f5ff49cdbd9b62d6133d8084c6b1a",
+        "benchmarks/lib/browser_redirects.lock": "bd8761df9cc75284b2fcf9f0bf88ccf7",
+        "renv.lock": "7530c762dc4afe1a07a3276e8cb1e7fd",
+        "patches/rdeckgl-arrow-transport.patch": "2b696f160bbd0ad5c2b4dab43ece9f69",
+        "patches/rdeckgl-json-export.patch": "5db1179b4440446e94d41b492df32df2",
+        "patches/rdeckgl-polygon-batches.patch": "75a7945509476a4d56ac843571a5a18b",
+        "patches/rmosaic-con-reuse.patch": "4293add4d2546777f72d9e979e84b020",
+        "patches/rmosaic-row-conversion.patch": "a9c5ea003bafb16fb3692844db7fea35"
+      },
+      "hardware": {
+        "sysname": "Darwin",
+        "release": "24.6.0",
+        "machine": "arm64",
+        "cpu": "Apple M4",
+        "memory_bytes": "17179869184"
+      },
+      "node_version": "v22.19.0",
+      "playwright_version": "1.52.0",
+      "browser_version": "136.0.7103.25",
+      "browser_renderer": "ANGLE (Apple, Apple M4, OpenGL 4.1)",
+      "browser_vendor": "Google Inc. (Apple)",
+      "browser_webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "browser_extra_args": "",
+      "browser_offline": true,
+      "packages": {
+        "rDeckgl": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "5fde9911613e0b092bdc0ba15490dd63"
+        },
+        "rMosaic": {
+          "Version": "0.2.0",
+          "Repository": "CRAN",
+          "binding_md5": "832c5327ab69822f33d7f11d57a95684",
+          "bundle_md5": "63d7a6e1e34dfb2640f389edde234e78"
+        },
+        "dbVisuals": {
+          "Version": "0.1.0",
+          "bundle_md5": "ca5a3322ffac7354e79bae7a8823b0a6",
+          "source_identity_md5": "6e773310f99d33cbbdb8c572f5d19553"
+        },
+        "vitessceR": {
+          "Version": "0.99.0",
+          "content_sha256": "5ac249cd5ceae212375082e22002042fb08a3b936a90ae97dbc36c5646ed97e5",
+          "vitessce_js_default": "3.4.6",
+          "source_identity_md5": "99d7f88b979577f7947682392a25b9c7"
+        },
+        "htmlwidgets": {
+          "Version": "1.6.4",
+          "Repository": "CRAN"
+        },
+        "duckdb": {
+          "Version": "1.5.1",
+          "Repository": "RSPM"
+        },
+        "arrow": {
+          "Version": "23.0.1.1",
+          "Repository": "RSPM"
+        },
+        "nanoarrow": {
+          "Version": "0.8.0",
+          "Repository": "RSPM"
+        },
+        "adbcdrivermanager": {
+          "Version": "0.22.0-1",
+          "Repository": "RSPM"
+        },
+        "ggplot2": {
+          "Version": "4.0.2",
+          "Repository": "RSPM"
+        },
+        "plotly": {
+          "Version": "4.12.0",
+          "Repository": "RSPM"
+        },
+        "ragg": {
+          "Version": "1.5.2",
+          "Repository": "CRAN"
+        },
+        "systemfonts": {
+          "Version": "1.3.2",
+          "Repository": "CRAN"
+        },
+        "textshaping": {
+          "Version": "1.0.5",
+          "Repository": "CRAN"
+        },
+        "shiny": {
+          "Version": "1.13.0",
+          "Repository": "RSPM"
+        }
+      }
+    }
+  }
+]

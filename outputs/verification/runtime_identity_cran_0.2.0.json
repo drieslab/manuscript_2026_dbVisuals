@@ -1,0 +1,136 @@
+{
+  "checked_utc": "2026-10-09T16:26:18Z",
+  "r_version": "R version 4.5.1 (2025-06-13)",
+  "library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library",
+  "method": "Functions: formals and deparsed bodies of every function defined in R/ compared with the installed namespace; assets: sha256 of every inst/htmlwidgets file against the installed copy; NAMESPACE: sha256; DESCRIPTION Version by value.",
+  "all_identical": true,
+  "packages": {
+    "rDeckgl": {
+      "package": "rDeckgl",
+      "installed_version": "0.2.0",
+      "source_version": "0.2.0",
+      "version_identical": true,
+      "installed_built": "R 4.5.1; ; 2026-09-20 16:01:07 UTC; unix",
+      "library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library/rDeckgl",
+      "reference": {
+        "kind": "cran_tarball",
+        "url": "https://cran.r-project.org/src/contrib/rDeckgl_0.2.0.tar.gz",
+        "pinned_version": "0.2.0",
+        "pinned_sha256": "5cd64456f09a6b07e66cd969d5e9394dda7cbfa22d46c8de83d41357dc26c1da",
+        "tarball_sha256": "5cd64456f09a6b07e66cd969d5e9394dda7cbfa22d46c8de83d41357dc26c1da",
+        "pins_file": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/benchmarks/setup_cran_packages.R"
+      },
+      "functions_checked": 51,
+      "function_mismatches": [],
+      "functions_only_in_installed_namespace": [],
+      "assets_checked": 11,
+      "asset_mismatches": [],
+      "assets_only_in_installed": [],
+      "namespace_sha256": {
+        "source": "9a754fde154a6437c1544a99cfc79918ad54c3afb5f6f970a4db4f04b1170429",
+        "installed": "9a754fde154a6437c1544a99cfc79918ad54c3afb5f6f970a4db4f04b1170429"
+      },
+      "namespace_identical": true,
+      "source_sha256": {
+        "R/deckgl.R": "1d8c2c960b48556a953d47b7598c8f7944b1db861c2507947031e76aa0ce10d6",
+        "R/ggsql_parser.R": "fe8b0802ffca5ec06a13883c26b6930309b8b2fb2b585e384746d204bd1cee6e",
+        "R/ggsql.R": "8af2ec11fa77d6ba22da22a7face5933d6190e2c3bc0326c9cd201b95faea780",
+        "R/json-export.R": "483525ef02a9e89919fe366fb67bda6cc1e1f9739462637be4c7f699ae403969",
+        "R/rDeckgl-package.R": "fcd436fcb786d9315fbedfa5c9e8adc5356eb1ded6f1f83107f7d43c7098e585",
+        "R/shiny.R": "14733c883a2194645b7bcd4f027b9cf9389148f69f7609c4a4dcfc4cf52c41e1",
+        "inst/htmlwidgets/deckgl.js": "1ea1ebf88b15d5a46de11218d6cb152fb4dc51c5afa70667c64f7d57c054c476",
+        "inst/htmlwidgets/deckgl.yaml": "eb6f1133b3af1fa5221b635d4507055983a10a97ef4438ee56d94d0437c24d4d",
+        "inst/htmlwidgets/lib/deckgl/deckgl-bundle.js": "18e0abb616c23ef72152fcc998a9914010ce92f3962f05c9e0c0a012465bb01c",
+        "inst/htmlwidgets/lib/deckgl/deckgl-widgets.css": "852830a458e6527e38caf0c78703de1711115d182dde28d19594eac201585353",
+        "inst/htmlwidgets/lib/deckgl/process-polyfill.js": "34a68991e16c4556f254968203279d11736dffc1c079d0302860249d578a73b4",
+        "inst/htmlwidgets/lib/deckgl/react-dom.production.min.js": "21758ed084cd0e37e735722ee4f3957ea960628a29dfa6c3ce1a1d47a2d6e4f7",
+        "inst/htmlwidgets/lib/deckgl/react.production.min.js": "4b4969fa4ef3594324da2c6d78ce8766fbbc2fd121fff395aedf997db0a99a06",
+        "inst/htmlwidgets/lib/maplibre/maplibre-gl.css": "731181d400d65a8b09d842f55b70bc4dc11010b15b8549e2c65a69d233fbdd2e",
+        "inst/htmlwidgets/lib/maplibre/maplibre-gl.js": "1c48064dcf6cc6092cbf8af60ef413d7acc357f381503a175701998d73d19e4d",
+        "inst/htmlwidgets/lib/parquet-wasm/parquet_wasm_bg.wasm": "d30aaf12dccfec73156ad72b5db4334fbfcbe8718804e201b8a3ac59053e64ee",
+        "inst/htmlwidgets/lib/parquet-wasm/parquet_wasm.js": "db9d7b2acf2f411ab0eacca515b5f551b4fe5dfda656c88df810a27c8612f171",
+        "NAMESPACE": "9a754fde154a6437c1544a99cfc79918ad54c3afb5f6f970a4db4f04b1170429"
+      }
+    },
+    "rMosaic": {
+      "package": "rMosaic",
+      "installed_version": "0.2.0",
+      "source_version": "0.2.0",
+      "version_identical": true,
+      "installed_built": "R 4.5.1; ; 2026-09-20 16:01:08 UTC; unix",
+      "library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library/rMosaic",
+      "reference": {
+        "kind": "cran_tarball",
+        "url": "https://cran.r-project.org/src/contrib/rMosaic_0.2.0.tar.gz",
+        "pinned_version": "0.2.0",
+        "pinned_sha256": "6318fed73bc3dbf6df89f37658e3befc3f1bbb501f621dcb024159e938fe7a42",
+        "tarball_sha256": "6318fed73bc3dbf6df89f37658e3befc3f1bbb501f621dcb024159e938fe7a42",
+        "pins_file": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/benchmarks/setup_cran_packages.R"
+      },
+      "functions_checked": 30,
+      "function_mismatches": [],
+      "functions_only_in_installed_namespace": [],
+      "assets_checked": 3,
+      "asset_mismatches": [],
+      "assets_only_in_installed": [],
+      "namespace_sha256": {
+        "source": "7e0a0c467c9412a52e7c9557f70176574ed5ff7e9a0a490e2c3557e671217f00",
+        "installed": "7e0a0c467c9412a52e7c9557f70176574ed5ff7e9a0a490e2c3557e671217f00"
+      },
+      "namespace_identical": true,
+      "source_sha256": {
+        "R/exportSelection.R": "c8de541cb7268eea82caae6a53ea5f2c5cccdf2050d1f601a5403250e94a6cee",
+        "R/mosaic.R": "31542f44fef5f3f0264ec1b9ef722f897f481349677625b022e30fa658205819",
+        "R/rMosaic-package.R": "fcd436fcb786d9315fbedfa5c9e8adc5356eb1ded6f1f83107f7d43c7098e585",
+        "R/runMosaicApp.R": "c2ca38296df5ab45b32ed85f3a6fa75c0361044083ad55f21e687cb24fc9d499",
+        "R/runMosaicWithExport.R": "fd3b88b50a30fd649899d2eac4d457ca6ac0db49b97b692e65b7e2211d25af49",
+        "R/selection.R": "87db604461be9d2620724b40ea022935b7ddf197fa17470c4137c57b03602730",
+        "R/shiny.R": "65e94f4ac1f6f1b1fd62c494665ba484914e8fa49d3527fc90fa22dce7057b8b",
+        "R/zzz.R": "60110b88bc7c80e9f869f7b77a1c2608ce2a8a31cb78292ee735a7bbdc8839a6",
+        "inst/htmlwidgets/lib/mosaic-bundle.js": "4a0e8c4ab044dccfaf5361d8776323800c7c1913c5cf32a80edb0f3f068dda80",
+        "inst/htmlwidgets/mosaic.js": "2957d296e680e4b24b2ad896c267bc58ac785573546ca2ee8c7500c4e481ee4f",
+        "inst/htmlwidgets/mosaic.yaml": "5255263b918e02d659a76f2cfd6988f959e672d28eecdc7bd5f177a390d7495d",
+        "NAMESPACE": "7e0a0c467c9412a52e7c9557f70176574ed5ff7e9a0a490e2c3557e671217f00"
+      }
+    },
+    "dbVisuals": {
+      "package": "dbVisuals",
+      "installed_version": "0.1.0.9003",
+      "source_version": "0.1.0.9003",
+      "version_identical": true,
+      "installed_built": "R 4.5.1; ; 2026-09-18 13:33:36 UTC; unix",
+      "library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library/dbVisuals",
+      "reference": {
+        "kind": "git_tag",
+        "repository": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2",
+        "ref": "paper-measured-2026-09-20",
+        "commit": "623041f2f652cd9162570b14f02c8b59ab6beb79"
+      },
+      "functions_checked": 104,
+      "function_mismatches": [],
+      "functions_only_in_installed_namespace": [],
+      "assets_checked": 4,
+      "asset_mismatches": [],
+      "assets_only_in_installed": [],
+      "namespace_sha256": {
+        "source": "92e91e13e4a1b66ad4b0c7172fa65b1aec889600d9e279bbf74a57d63fb12ca0",
+        "installed": "92e91e13e4a1b66ad4b0c7172fa65b1aec889600d9e279bbf74a57d63fb12ca0"
+      },
+      "namespace_identical": true,
+      "source_sha256": {
+        "R/dbproject_utils.R": "69bf7a5fcab6122948df5443c99f9731ef8c7d74364b644f64dccc2c8e50b13b",
+        "R/htmlwidget_export.R": "0782adccf70fdaae6b0193518da559f1e768909732c5080cc7f07a26b34f969a",
+        "R/hydrate.R": "4fa20058a924b8d5e27a5a57bd963960bde9c80dddf33dad2c2bf980a52e0355",
+        "R/install_dbvisuals_deps.R": "2318295ae03b62680fb4ea394f14bd63cad182b72502145e1ac6875daf736746",
+        "R/launchBrowser.R": "ffed6df057addc3aa5f8e6c16b8fa42f1865869f2e946140f6e1b1d2ccaa5687",
+        "R/mosaic_gl.R": "8cda0c7857e84d2fd161f56d52f7fc45189dcab29b66a0343139ebe80ddc323e",
+        "R/spec.R": "3b5dbac2c6c1243c230fd611853f156ddbf93b31360fe9c69676610b6b820c3a",
+        "inst/htmlwidgets/lib/mosaic_gl/mosaic_gl-bundle.js": "5e977bafa214bda5098fd23fb64286ce6e93d80e992abdfdbd6f091a8b30bf68",
+        "inst/htmlwidgets/lib/mosaic_gl/mosaic_gl.css": "d92eb1cac17066083707df242e5ffd0ed5db2c7a3971cb736d18680b72cb6139",
+        "inst/htmlwidgets/mosaic_gl.js": "960d5c70bb68a87a67c64e4ca857264a15f44ccb4d65e080fe2154515e4ab58c",
+        "inst/htmlwidgets/mosaic_gl.yaml": "41628c9fd83f327a25c5918d604fd6a06e1b832d1fc74477ca6453d0d21c0386",
+        "NAMESPACE": "92e91e13e4a1b66ad4b0c7172fa65b1aec889600d9e279bbf74a57d63fb12ca0"
+      }
+    }
+  }
+}

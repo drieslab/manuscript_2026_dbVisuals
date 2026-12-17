@@ -1,0 +1,632 @@
+[
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 1,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 2,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 3,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 4,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 5,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 6,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 1,
+    "method_order": 7,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 1,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 2,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 3,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 4,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 5,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 6,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 2,
+    "method_order": 7,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 1,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 2,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 3,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 4,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 5,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 6,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 1000000,
+    "replicate": 3,
+    "method_order": 7,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 1,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 2,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 3,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 4,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 5,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 6,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 1,
+    "method_order": 7,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 1,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 2,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 3,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 4,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 5,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 6,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 2,
+    "method_order": 7,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 1,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 2,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 3,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 4,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 5,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 6,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 2000000,
+    "replicate": 3,
+    "method_order": 7,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 1,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 2,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 3,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 4,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 5,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 6,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 1,
+    "method_order": 7,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 1,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 2,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 3,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 4,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 5,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 6,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 2,
+    "method_order": 7,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 1,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 2,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 3,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 4,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 5,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 6,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 5000000,
+    "replicate": 3,
+    "method_order": 7,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 1,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 2,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 3,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 4,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 5,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 6,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 1,
+    "method_order": 7,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 1,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 2,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 3,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 4,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 5,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 6,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 2,
+    "method_order": 7,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 1,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 2,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 3,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 4,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 5,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 6,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 10000000,
+    "replicate": 3,
+    "method_order": 7,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 1,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 2,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 3,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 4,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 5,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 6,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 1,
+    "method_order": 7,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 1,
+    "method": "plotly_webgl"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 2,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 3,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 4,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 5,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 6,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 2,
+    "method_order": 7,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 1,
+    "method": "rdeckgl_json"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 2,
+    "method": "rdeckgl_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 3,
+    "method": "dbvisuals_arrow_file"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 4,
+    "method": "rmosaic_native"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 5,
+    "method": "rmosaic_native_copy"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 6,
+    "method": "ggplot2"
+  },
+  {
+    "n_points": 20000000,
+    "replicate": 3,
+    "method_order": 7,
+    "method": "plotly_webgl"
+  }
+]

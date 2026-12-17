@@ -1,0 +1,69 @@
+%% Supplementary Material for the dbVisuals application note.
+%% Every measured quantity is a macro generated from the promoted runs by
+%% scripts/package_benchmark_evidence.py, exactly as in the manuscript.
+\documentclass[10pt]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{graphicx}
+\graphicspath{{Fig/}{paper/Fig/}}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Supplementary Material: dbVisuals: interactive, database-backed visualization of spatial omics data in R},
+  pdfauthor={Timur Rizvanov, Edward C. Ruiz and Ruben Dries}}
+\input{outputs/verification/package_numbers.tex}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+% Figure S1 and Table S1 sit in the text where they are written (not as
+% floats), so they stay inside their own sections.
+\makeatletter
+\newcommand{\captionof}[1]{\def\@captype{#1}\caption}
+\makeatother
+
+\title{Supplementary Material\\[4pt]\large dbVisuals: interactive, database-backed visualization of spatial omics data in R}
+\author{Timur Rizvanov, Edward C. Ruiz and Ruben Dries}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Data Transport}
+The benchmarks used \texttt{rDeckgl} \DeckCranVersion{} and \texttt{rMosaic} \MosaicCranVersion{} from CRAN and a pre-release build of \texttt{dbVisuals} \DbvisVersion{} (commit \texttt{7f6eb52}).
+
+By default, \texttt{rDeckgl} loads query results into R and embeds them in the page as JSON (Figure~1D, blue dashed line). In the Arrow benchmarks (\texttt{format = "arrow"}, \texttt{data\_transport = "file"}), an Arrow IPC file is instead bundled alongside the htmlwidget.
+
+\texttt{dbVisuals} can link views across both deck.gl and Mosaic visualizations from a single Arrow IPC file. In the companion \texttt{rMosaic} R package, a user can choose to work with a DuckDB database in R (\texttt{backend = "r"}) or Wasm (\texttt{backend = "wasm"}).
+
+\section{Startup Benchmarks}
+A fresh R process was used for each size and replicate during benchmarking. Workflows shared a read-only DuckDB database with the same input data. Points were \PointDiameterPx{} pixels across except in \texttt{vitessceR}, which used its default size. Timing excluded process launch, database opening and network downloads. For \texttt{ggplot2}, timing ended at PNG export. For the interactive workflows in Figure~1D, we included browser rendering and validated point counts (\PointReplicates{} replicates per size).
+
+For \texttt{vitessceR}, the CSV format was used instead of AnnData-Zarr.
+
+\section{Memory Usage}
+Each workflow ran in a fresh R process. DuckDB was limited to 2~GB of memory usage (\MemoryReplicates{} replicates per size). We recorded peak R memory from the operating system and sampled the browser process every 50~ms (Figure~\ref{fig:memory}). Runs exceeding \MemoryGuardGiB{}~GiB memory usage or \MemoryWallSeconds{} seconds were stopped.
+
+We compared total memory using simultaneous samples, not the sum of separate peaks. Only at 20 million points did \texttt{ggplot2} (\MemStaticTwentyMillion{}~GB) use more memory than either Arrow workflow including its browser.
+
+\noindent\begin{minipage}{\linewidth}
+\centering
+\includegraphics[width=0.8\textwidth]{figS1_memory.png}
+\captionof{figure}{Peak memory per workflow in the R process and in the browser (medians of \MemoryReplicates{} replicates). Crosses mark runs stopped by a guard. Static export used no browser. For native mode in \texttt{rMosaic} we measured widget construction in R.}
+\label{fig:memory}
+\end{minipage}
+
+\section{Polygon geometry}
+We drew 500 to 100{,}000 synthetic polygons with 32 vertices each through seven \texttt{rDeckgl} pathways. The time from query to a drawn browser frame was measured (\GeometryReplicates{} replicates at $1280\times720$ pixels after one warm-up). Table~\ref{tab:geometry} reports results at 100{,}000 polygons, with a static \texttt{ggplot2} PNG of the same polygons (\StaticGeometryReplicates{} replicates at $1200\times900$ pixels).
+
+\begin{center}
+\captionof{table}{Time to draw 100,000 polygons.}
+\label{tab:geometry}
+\small
+\input{outputs/verification/geometry_table.tex}
+\end{center}
+
+\section{Linked selection}
+We brushed a histogram of $x$ to filter a linked histogram of $y$. In \texttt{dbVisuals}, the selection also updated a deck.gl point map. These timings characterize the respective workflows rather than identical computational workloads. The \texttt{dbVisuals} viewer used DuckDB-Wasm. We tested \texttt{rMosaic} with DuckDB-Wasm and with native DuckDB queried through Shiny.
+
+For each size and workflow, eight brushes were drawn on each of \LinkedReplicates{} pages in headless Chromium. Timing began at the last pointer movement. We used the animation frame after the final histogram update and the end of the map draw as estimates of when each view changed. We report medians across brushes after the first on each page. For both views linked together, we used the later update per brush.
+
+The \texttt{rMosaic} brush selected whole bins; \texttt{dbVisuals} used the selected range of $x$. We checked counts against each selection in DuckDB. Map counts exactly matched. Histogram counts were within the two-pixel tolerance.
+
+\end{document}

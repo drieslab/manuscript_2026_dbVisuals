@@ -1,0 +1,184 @@
+%% Bioinformatics Application Note draft
+%% Adapted from OUP authoring template
+\documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}
+
+\graphicspath{{Fig/}{paper/Fig/}}
+\hypersetup{pdftitle={dbVisuals: interactive, database-backed visualization of spatial omics data in R},
+  pdfauthor={Timur Rizvanov, Edward C. Ruiz and Ruben Dries}}
+\input{outputs/verification/package_numbers.tex}
+
+\begin{document}
+
+\journaltitle{Bioinformatics}
+\DOI{DOI added during production}
+\copyrightyear{2026}
+\pubyear{2026}
+\vol{XX}
+\issue{X}
+\access{Advance Access Publication Date: TBD}
+\appnotes{Application Note}
+\firstpage{1}
+
+\title[dbVisuals: database-backed interactive visualization of spatial omics in R]{dbVisuals: interactive, database-backed visualization of spatial omics data in R}
+
+\author[1,2,$\dagger$]{Timur Rizvanov}
+\author[3,4,$\dagger$]{Edward C. Ruiz}
+\author[4,5,$\ast$]{Ruben Dries}
+
+\address[1]{\orgdiv{Department of Computer Science}, \orgname{Boston University}, \orgaddress{Boston, MA, USA}}
+\address[2]{\orgdiv{Department of Chemistry}, \orgname{Boston University}, \orgaddress{Boston, MA, USA}}
+\address[3]{\orgdiv{Program in Genetics and Genomics}, \orgname{Boston University}, \orgaddress{Boston, MA, USA}}
+\address[4]{\orgdiv{Section of Hematology and Medical Oncology}, \orgname{Boston University Chobanian \& Avedisian School of Medicine and Boston Medical Center}, \orgaddress{Boston, MA, USA}}
+\address[5]{\orgdiv{Section of Computational Biomedicine}, \orgname{Boston University Chobanian \& Avedisian School of Medicine}, \orgaddress{Boston, MA, USA}}
+
+\corresp[$\dagger$]{These authors contributed equally to this work.}
+\corresp[$\ast$]{Corresponding author. \href{mailto:rdries@bu.edu}{rdries@bu.edu}}
+
+\received{Date}{0}{2026}
+\revised{Date}{0}{2026}
+\accepted{Date}{0}{2026}
+
+\abstract{%
+\textbf{Summary:} High-resolution spatial omics technologies are generating large datasets that challenge exploratory visualization. We present \texttt{dbVisuals}, a visualization workspace for tabular data that builds linked views over DuckDB databases in R. We demonstrate \texttt{dbVisuals} on real-world Vizgen MERFISH and 10x Genomics Atera datasets. In benchmarks with 20 million synthetic points, median plot startup was \DbvisTwentyMillionRatio{}-fold faster with the \texttt{dbVisuals} R viewer than with \texttt{ggplot2}.\\
+\textbf{Availability and Implementation:} \href{https://CRAN.R-project.org/package=dbVisuals}{\texttt{dbVisuals} 0.1.0}, \texttt{rDeckgl} and \texttt{rMosaic} are available on CRAN under the MIT license. Source: \url{https://github.com/dbverse-org/dbVisuals}. The spatial views require WebGL2. Canvas and DuckDB-Wasm views need internet access to load browser components.\\
+\textbf{Benchmark code:} The benchmark scripts behind the reported runs are at \url{https://github.com/TiRizvanov/geometry-benchmark-repro}.\\
+\textbf{Contact:} \href{mailto:rdries@bu.edu}{rdries@bu.edu}\\
+\textbf{Supplementary information:} Additional benchmarks assessing the performance of \texttt{dbVisuals} can be found in the Supplementary Material.
+}
+
+\keywords{dbVisuals, spatial omics, interactive visualization, R, deck.gl, Mosaic, DuckDB, GeoArrow}
+
+\maketitle
+
+\section{Introduction}
+Spatial omics and imaging-based single-cell technologies now generate datasets with millions of spatially resolved features, often combining molecular coordinates with cell or tissue boundary polygons~\citep{dries2021advances,liu2022spatial}. Giotto Suite provides a mature R ecosystem for spatial omics analysis~\citep{dries2021giotto,chen2025giottosuite}, but interactive visualization remains a practical bottleneck. Static plotting packages such as \texttt{ggplot2}~\citep{wickham2016} are valuable for publication figures but require full re-rendering after each parameter change to a visualization, which can be prohibitively slow or expensive for exploratory analysis of high-resolution spatial omics datasets. Dedicated spatial omics visualization packages such as Vitessce~\citep{keller2025vitessce}, TissUUmaps~\citep{pielawski2023tissuumaps}, napari-spatialdata over SpatialData~\citep{marconato2025spatialdata} and Celldega~\citep{fernandez2026celldega} make such high-resolution visualizations tractable, but they are used mainly from Python or the web, and Vitessce's R widget reads its inputs from files. In R, \texttt{mapdeck}~\citep{mapdeck} and \texttt{deckgl}~\citep{deckglr} expose \textit{deck.gl} but serialise data frames into the page, while lonboard~\citep{lonboard} showed in Python that binary GeoArrow transfer makes \textit{deck.gl} practical at millions of spatial features. \texttt{dbVisuals} extends the dbverse framework~\citep{ruiz2026dbverse} with interactive views of high-resolution spatial omics data and other database-backed tables.
+
+In the examples shown here, \texttt{dbVisuals} operates on real-world spatial omics datasets represented through \texttt{GiottoDB}~\citep{giottodb2026}, and the benchmarks use synthetic datasets.
+
+\section{Implementation}
+\texttt{dbVisuals} and its companion packages provide three ways to build linked views (Figure~\ref{fig:overview}A). Canvas is a no-code browser workspace built with React and \textit{SQLRooms}. A user can import a DuckDB database~\citep{raasveldt2020} and tabular files in formats such as Parquet, Arrow, CSV, TSV or JSON, and construct a variety of linked visualizations (Figure~\ref{fig:overview}B). The \texttt{dbVisuals} app runs standalone on DuckDB-Wasm~\citep{duckdbwasm2022} or can be started from R with \texttt{launchBrowser()} on a DuckDB database file, which a background R process queries with native DuckDB. In R, the companion CRAN packages, \texttt{rMosaic} and \texttt{rDeckgl}, provide independent \texttt{htmlwidgets}~\citep{htmlwidgets} that can be rendered in the RStudio Viewer, R Markdown, Quarto documents, and Shiny apps~\citep{shiny}. \texttt{rDeckgl}~\citep{rdeckgl2026} wraps \textit{deck.gl}~\citep{deckgl2025} for GPU rendering of points, polygons and multilayer spatial scenes, including GeoArrow geometry~\citep{geoarrow2024,geoarrowdeckgl}. \texttt{rMosaic}~\citep{rmosaic2026} links charts through Mosaic~\citep{mosaic2024}. It can query DuckDB in R through Shiny or use DuckDB-Wasm in the browser. The \texttt{dbVisuals} R package adds \texttt{mosaic\_gl()}, which combines \textit{deck.gl} panels and Mosaic views in one widget sharing one DuckDB-Wasm instance and one selection.
+
+The \texttt{dbVisuals} R viewer, \texttt{rDeckgl} and the DuckDB-Wasm backend of \texttt{rMosaic} all support Apache Arrow files. DuckDB can export query results directly to Arrow IPC files, bypassing the slower JSON workflow tested with \texttt{rDeckgl}.
+
+\begin{figure*}[!tp]
+\centering
+\includegraphics[width=\textwidth,height=199mm,keepaspectratio]{fig1_application_overview.png}
+\caption{\footnotesize Overview, spatial example and R-workflow benchmarks. (A) Input data (\texttt{GiottoDB} and dbverse databases; Arrow, Parquet and GeoArrow files) reach \texttt{dbVisuals} through the no-code Canvas web app or from R and are drawn by Mosaic and \textit{deck.gl}, also wrapped by the CRAN packages \texttt{rMosaic} and \texttt{rDeckgl}. (B) Canvas, where users import data, add views and link selections; brushed Vizgen MERFISH transcripts appear gold in the map and blue in the histogram. (C) R-viewer capture of the 10x Atera WTA FFPE breast cancer preview~\citep{tenx_atera_breast}, showing the tissue section with Region and Detail views inset at successively higher magnification, both drawing individual transcripts; red rectangles and lines mark where each view originates; the viewer's selection controls are hidden and its inset frames redrawn in thin grey for this capture. Cell fill encodes log$_{10}$ transcripts per cell, clipped at the 2nd and 98th percentiles. (D) Left: startup time for a single scatterplot, including construction, export and, for interactive views, browser completion. Right: time from the last pointer movement to the linked histogram update (solid) and the \texttt{dbVisuals} map update (dashed), excluding each page's first brush. The two \texttt{rMosaic} series overlap; rings indicate native DuckDB. The dotted line marks 100~ms for reference~\citep{mosaic2024}. Points show medians and bands show interquartile ranges. These benchmarks evaluate R workflows, not Canvas.}
+\label{fig:overview}
+\end{figure*}
+
+\section{Results}
+\subsection{Startup}
+We measured the time to build and save a scatterplot from a DuckDB table and, for interactive views, to draw it in a fresh headless Chromium page (\PointReplicates{} replicates per size; Supplementary Section S2). At 1 million points, median startup was \StaticMillionTotal{}~s for \texttt{ggplot2}, \PlotlyMillionTotal{}~s for \texttt{plotly} WebGL~\citep{sievert2020}, \VitessceMillionTotal{}~s for \texttt{vitessceR} and \DeckMillionTotal{}~s for \texttt{rDeckgl} with JSON. With Arrow files, median startup was \DeckArrowMillionTotal{}~s for \texttt{rDeckgl} and \DbvisMillionTotal{}~s for the \texttt{dbVisuals} R viewer. At 20 million points, median startup was \StaticTwentyMillionTotal{}~s for \texttt{ggplot2}, \DeckArrowTwentyMillionTotal{}~s for \texttt{rDeckgl} with Arrow and \DbvisTwentyMillionTotal{}~s for the \texttt{dbVisuals} R viewer (Figure~\ref{fig:overview}D, left). At \VitessceLargestMillion{} million points, the largest size tested with \texttt{vitessceR}, its CSV workflow took \VitessceFiveMillionTotal{}~s, including \VitessceFiveMillionBrowser{}~s in the browser.
+
+At 5 million points, median peak R memory was \MemDeckArrowFiveMillion{}~GB for \texttt{rDeckgl} with Arrow and \MemDbvisFiveMillion{}~GB for \texttt{dbVisuals}, compared with \MemStaticFiveMillion{}~GB for \texttt{ggplot2} and \MemDeckJsonFiveMillion{}~GB for \texttt{rDeckgl} with JSON. The two Arrow workflows also used \MemBrowserDeckArrowFiveMillion{} and \MemBrowserDbvisFiveMillion{}~GB in the browser process group, respectively (Supplementary Section S3, Figure S1).
+
+\subsection{Linked selection}
+We selected a range in a histogram of $x$ and measured how long the linked histogram of $y$ took to update. The \texttt{dbVisuals} viewer also updated a map. Map counts matched DuckDB exactly. Histogram counts sometimes differed, but stayed within a two-pixel tolerance at each brush edge (Supplementary Section S5).
+
+At 20 million points, median histogram updates took \LinkedMosaicNativeHistTwentyMillion{}~ms with native DuckDB and \LinkedMosaicWasmHistTwentyMillion{}~ms with DuckDB-Wasm in \texttt{rMosaic}. In \texttt{dbVisuals}, the histogram took \LinkedDbvisHistTwentyMillion{}~ms and the map \LinkedDbvisMapTwentyMillion{}~ms (Figure~\ref{fig:overview}D, right). These medians exclude the first brush, when the map took \LinkedDbvisMapFirstTwentyMillion{}~ms.
+
+\subsection{Polygon geometry}
+For cell polygon boundaries, the fastest of seven \texttt{rDeckgl} geometry pathways (inline Parquet with WKB geometry) drew 100{,}000 synthetic 32-vertex polygons in \GeometryFastestHundredK{}~s, comparable to a static \texttt{ggplot2} PNG (\StaticGeometryHundredK{}~s; Supplementary Section S4).
+
+\subsection{Biological use case}
+We use two spatial omics datasets represented through \texttt{GiottoDB}. Canvas, running standalone on DuckDB-Wasm, links a \textit{deck.gl} spatial map and a Mosaic histogram of Vizgen MERFISH transcript coordinates for four genes from the \texttt{GiottoData} Vizgen mini dataset, sampled to \PanelBRows{} points for legibility. Brushing the map highlighted \PanelBSelected{} transcripts. The histogram total matched an independent count inside the brush (Figure~\ref{fig:overview}B). The \texttt{dbVisuals} R viewer renders the 10x Genomics Atera FFPE Human Breast Cancer preview dataset~\citep{tenx_atera_breast} from its \texttt{GiottoDB} database. The tissue view shows \AteraCells{} cell polygons (\AteraPolygonVertices{} vertices) and centroids. Cell colours summarize \AteraTranscripts{} cell-assigned gene transcripts with quality scores of at least 20. The insets reuse \AteraRoiTranscripts{} transcripts loaded for cells intersecting the initial region, with a margin around those cells (Figure~\ref{fig:overview}C).
+
+\section{Discussion}
+The \texttt{dbVisuals} R viewer links spatial and statistical views without requiring R to redraw the map after each selection. For \texttt{rDeckgl}, startup with JSON was slower than static PNG export at every tested size. With a DuckDB-exported Arrow file, startup was faster from \DeckArrowCrossover{} points onward. This reduces memory use in R but shifts work to the browser. The \texttt{rMosaic} backend in native mode requires the R session's DuckDB table. In contrast, the Wasm backend ships the table to the browser, which can help researchers share visualizations with collaborators without familiarity with R. All measurements come from one 16~GiB laptop (\BrowserRenderer{}). The GPU rendered visualizations in headless Chromium, with synthetic tables and scripted brushes.
+
+\section{Data availability}
+The \href{https://github.com/TiRizvanov/geometry-benchmark-repro/tree/a7f9170b7645e4ccbe003543a9b19e5f861ea8f8}{benchmark repository} contains the scripts and environment used for the measurements. The \href{https://github.com/drieslab/dbVisuals-paper}{manuscript repository} contains the raw results, figure code and verification scripts. We benchmarked the \texttt{dbVisuals} R viewer and captured Figure~\ref{fig:overview}C using version \DbvisVersion{} before its CRAN release (\href{https://github.com/dbverse-org/dbVisuals/tree/7f6eb52d832b13e75e1bff54a9f78c2cdf210067/r-package/examples}{commit \texttt{7f6eb52}}). Figure~\ref{fig:overview}B shows Canvas at commit \texttt{29401617}. The 10x dataset is public under CC BY 4.0~\citep{tenx_atera_breast}; the Vizgen MERFISH data is distributed with \texttt{GiottoData}, and the sampled coordinates of Figure~\ref{fig:overview}B accompany the figure code.
+
+\section{Conflict of interest}
+The authors declare no competing interests.
+
+\section{Author contributions}
+T.R. and E.C.R. implemented the R software packages. T.R. designed and executed benchmarks, generated figures and drafted the manuscript. E.C.R. mentored development and co-designed the methodology. R.D. supervised the project, guided integration with the Giotto ecosystem and revised the manuscript.
+
+\section{Acknowledgements}
+The authors thank members of the Dries Lab for feedback on visualization workflows and benchmark design. We also acknowledge the open-source communities behind Mosaic, deck.gl, Arrow, GeoArrow and DuckDB. The authors used AI tools for code and manuscript editing and take responsibility for the final text and code.
+
+\begin{thebibliography}{99}
+
+\bibitem[Wickham(2016)]{wickham2016}
+Wickham,H. (2016) ggplot2: Elegant Graphics for Data Analysis. Springer-Verlag, New York.
+
+\bibitem[Sievert(2020)]{sievert2020}
+Sievert,C. (2020) Interactive Web-Based Data Visualization with R, plotly, and shiny. CRC Press.
+
+\bibitem[Heer and Moritz(2024)]{mosaic2024}
+Heer,J. and Moritz,D. (2024) Mosaic: An architecture for scalable \& interoperable data views. \textit{IEEE Transactions on Visualization and Computer Graphics}, \textbf{30}, 436--446.
+
+\bibitem[vis.gl(2025)]{deckgl2025}
+vis.gl (2025) deck.gl: WebGL2 powered visualization framework. OpenJS Foundation. \url{https://deck.gl}.
+
+\bibitem[Raasveldt and M\"{u}hleisen(2020)]{raasveldt2020}
+Raasveldt,M. and M\"{u}hleisen,H. (2020) Data management for data science--towards embedded analytics. In: \textit{CIDR 2020}.
+
+\bibitem[Kohn et~al.(2022)]{duckdbwasm2022}
+Kohn,A. \textit{et al.} (2022) DuckDB-Wasm: Fast analytical processing for the web. \textit{Proceedings of the VLDB Endowment}, \textbf{15}, 3574--3577.
+
+\bibitem[Dunnington et~al.(2025)]{geoarrow2024}
+Dunnington,D., Barron,K. and Van den Bossche,J. (2025) GeoArrow: Geospatial data in Apache Arrow format. Specification version 0.2.0. \url{https://geoarrow.org}.
+
+\bibitem[geoarrow/deck.gl-layers(2023)]{geoarrowdeckgl}
+geoarrow/deck.gl-layers (now deck.gl-geoarrow) (2023) GeoArrow layers for deck.gl. \url{https://github.com/geoarrow/deck.gl-geoarrow}.
+
+\bibitem[Vaidyanathan et~al.(2023)]{htmlwidgets}
+Vaidyanathan,R. \textit{et al.} (2023) htmlwidgets: HTML Widgets for R. R package version 1.6.4. \url{https://CRAN.R-project.org/package=htmlwidgets}.
+
+\bibitem[Chang et~al.(2026)]{shiny}
+Chang,W. \textit{et al.} (2026) shiny: Web Application Framework for R. R package version 1.13.0. \url{https://CRAN.R-project.org/package=shiny}.
+
+\bibitem[Dries et~al.(2021a)]{dries2021giotto}
+Dries,R. \textit{et al.} (2021a) Giotto: a toolbox for integrative analysis and visualization of spatial expression data. \textit{Genome Biology}, \textbf{22}, 78.
+
+\bibitem[Chen et~al.(2025)]{chen2025giottosuite}
+Chen,J.G. \textit{et al.} (2025) Giotto Suite: a multiscale and technology-agnostic spatial multiomics analysis ecosystem. \textit{Nature Methods}, \textbf{22}, 2052--2064.
+
+\bibitem[Dries et~al.(2021b)]{dries2021advances}
+Dries,R. \textit{et al.} (2021b) Advances in spatial transcriptomic data analysis. \textit{Genome Research}, \textbf{31}, 1706--1718.
+
+\bibitem[Liu et~al.(2022)]{liu2022spatial}
+Liu,B. \textit{et al.} (2022) Analysis and Visualization of Spatial Transcriptomic Data. \textit{Frontiers in Genetics}, \textbf{12}, 785290.
+
+\bibitem[Rizvanov et~al.(2026a)]{rdeckgl2026}
+Rizvanov,T., Ruiz,E.C. and Dries,R. (2026a) rDeckgl: R Bindings to 'Deck.gl'. R package version \DeckCranVersion{}. \url{https://CRAN.R-project.org/package=rDeckgl}.
+
+\bibitem[Rizvanov et~al.(2026b)]{rmosaic2026}
+Rizvanov,T., Ruiz,E.C. and Dries,R. (2026b) rMosaic: R Bindings to the 'Mosaic' Visualization Framework. R package version \MosaicCranVersion{}. \url{https://CRAN.R-project.org/package=rMosaic}.
+
+\bibitem[Ruiz et~al.(2026a)]{giottodb2026}
+Ruiz,E.C. \textit{et al.} (2026a) GiottoDB: Database-backed Giotto objects. R package, development branch \texttt{dbvisuals}, commit \texttt{8bccbf2} (version 0.0.0.9000). \url{https://github.com/giotto-suite/GiottoDB}.
+
+\bibitem[Ruiz et~al.(2026b)]{ruiz2026dbverse}
+Ruiz,E.C. \textit{et al.} (2026b) dbverse scales spatial omics analysis with embedded analytical databases. \textit{bioRxiv}, doi:10.64898/2026.08.09.743742.
+
+\bibitem[10x Genomics(2026)]{tenx_atera_breast}
+10x Genomics (2026) Preview Data: Atera In Situ Gene Expression, FFPE Human Breast Cancer. Whole transcriptome (18{,}028-gene) Atera preview with multimodal cell segmentation; CC BY 4.0. \url{https://www.10xgenomics.com/datasets/atera-wta-ffpe-human-breast-cancer}.
+
+\bibitem[Keller et~al.(2025)]{keller2025vitessce}
+Keller,M.S. \textit{et al.} (2025) Vitessce: integrative visualization of multimodal and spatially resolved single-cell data. \textit{Nature Methods}, \textbf{22}, 63--67.
+
+\bibitem[Pielawski et~al.(2023)]{pielawski2023tissuumaps}
+Pielawski,N. \textit{et al.} (2023) TissUUmaps 3: improvements in interactive visualization, exploration, and quality assessment of large-scale spatial omics data. \textit{Heliyon}, \textbf{9}, e15306.
+
+\bibitem[Marconato et~al.(2025)]{marconato2025spatialdata}
+Marconato,L. \textit{et al.} (2025) SpatialData: an open and universal data framework for spatial omics. \textit{Nature Methods}, \textbf{22}, 58--62.
+
+\bibitem[Fernandez et~al.(2026)]{fernandez2026celldega}
+Fernandez,N. \textit{et al.} (2026) Celldega: integrated toolkit for visualization and analysis of spatial data. \textit{bioRxiv}, doi:10.64898/2026.08.13.744672.
+
+\bibitem[Cooley(2025)]{mapdeck}
+Cooley,D. (2025) mapdeck: Interactive Maps Using 'Mapbox GL JS' and 'Deck.gl'. R package version 0.3.6. \url{https://CRAN.R-project.org/package=mapdeck}.
+
+\bibitem[Kuethe(2023)]{deckglr}
+Kuethe,S. (2023) deckgl: An R Interface to 'deck.gl'. R package version 0.3.0. \url{https://CRAN.R-project.org/package=deckgl}.
+
+\bibitem[Barron(2026)]{lonboard}
+Barron,K. (2026) lonboard: Fast, interactive geospatial data visualization in Jupyter. Python package version 0.17.0. \url{https://github.com/developmentseed/lonboard}.
+
+\end{thebibliography}
+
+\end{document}

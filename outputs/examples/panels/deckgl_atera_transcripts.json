@@ -1,0 +1,365 @@
+{
+  "capture_kind": "real full-tissue dbVisuals R viewer",
+  "renderer": "Chromium SwiftShader; static illustration, not a timing observation",
+  "device_scale_factor": 2,
+  "viewport": {
+    "width": 1680,
+    "height": 1080
+  },
+  "runtime_version": "0.1.0",
+  "dbVisuals_version": "0.1.0",
+  "runtime_library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library",
+  "runtime_package": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library/dbVisuals",
+  "screenshot_md5": "50ca656befc1b0f741006b23716eae58",
+  "expected": {
+    "centroids": 170057,
+    "transcripts": 164794,
+    "roi": {
+      "xmin": 3642.4206,
+      "xmax": 3722.4206,
+      "ymin": -2210.199,
+      "ymax": -2130.199
+    },
+    "detail_roi": {
+      "xmin": 3659.2198,
+      "xmax": 3686.4198,
+      "ymin": -2194.2859,
+      "ymax": -2167.0859
+    },
+    "polygon_table": "gdb_poly_cell",
+    "annotations": "unannotated",
+    "use_id_join": true,
+    "color_by": "log10 transcripts per cell",
+    "cell_summary": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/outputs/examples/atera_cell_summary/atera_cell_transcript_summary.parquet",
+    "cell_summary_md5": "85d5db3ae2fafbfdce49bf60c104d837",
+    "distinct_cell_colors": 253,
+    "cells_with_summary": 170055,
+    "roi_cell_id": "ecadncbn-1",
+    "hide_controls": true,
+    "main_panel_px": 1000,
+    "zoom_panel_px": 420,
+    "detail_panel_px": 520
+  },
+  "browser": "136.0.7103.25",
+  "browser_errors": [],
+  "distinct_polygon_colors": 253,
+  "distinct_centroid_colors": 252,
+  "centroid_pixels": [
+    {
+      "inset": "transcripts",
+      "dots": 109,
+      "drawn": {
+        "median_L": 50.6,
+        "min_L": 39.0,
+        "near_black_fraction": 0.0,
+        "median_chroma": 34.4,
+        "median_delta_e_to_surround": 29.2,
+        "min_delta_e_to_surround": 17.0
+      },
+      "buffer_fill": {
+        "median_L": 50.2,
+        "min_L": 49.9,
+        "near_black_fraction": 0.0,
+        "median_chroma": 35.5
+      }
+    },
+    {
+      "inset": "detail_transcripts",
+      "dots": 11,
+      "drawn": {
+        "median_L": 52.0,
+        "min_L": 50.6,
+        "near_black_fraction": 0.0,
+        "median_chroma": 34.1,
+        "median_delta_e_to_surround": 27.9,
+        "min_delta_e_to_surround": 24.6
+      },
+      "buffer_fill": {
+        "median_L": 50.9,
+        "min_L": 50.0,
+        "near_black_fraction": 0.0,
+        "median_chroma": 34.2
+      }
+    }
+  ],
+  "cachedArrowMatchesIPC": true,
+  "state": {
+    "data": {
+      "cells": 170057,
+      "polys": 170057,
+      "transcripts": 164794
+    },
+    "controls": {
+      "found": 2,
+      "visible": 0
+    },
+    "decks": [
+      {
+        "box": {
+          "x": 40,
+          "y": 40,
+          "width": 1000,
+          "height": 1000,
+          "top": 40,
+          "right": 1040,
+          "bottom": 1040,
+          "left": 40
+        },
+        "layers": [
+          {
+            "id": "polys__binary",
+            "count": 4249536,
+            "loaded": true,
+            "geometryFeatures": 170057,
+            "coordinateScalars": 8499072,
+            "finitePositions": true,
+            "distinctFillColors": 253
+          },
+          {
+            "id": "centroids",
+            "count": 170057,
+            "loaded": true,
+            "geometryFeatures": null,
+            "coordinateScalars": 510171,
+            "finitePositions": true,
+            "distinctFillColors": 252
+          }
+        ]
+      },
+      {
+        "box": {
+          "x": 610,
+          "y": 54,
+          "width": 416,
+          "height": 416,
+          "top": 54,
+          "right": 1026,
+          "bottom": 470,
+          "left": 610
+        },
+        "layers": [
+          {
+            "id": "polys__binary",
+            "count": 4249536,
+            "loaded": true,
+            "geometryFeatures": 170057,
+            "coordinateScalars": 8499072,
+            "finitePositions": true,
+            "distinctFillColors": 253
+          },
+          {
+            "id": "transcripts",
+            "count": 164794,
+            "loaded": true,
+            "geometryFeatures": null,
+            "coordinateScalars": 494382,
+            "finitePositions": true,
+            "distinctFillColors": 256
+          },
+          {
+            "id": "centroids",
+            "count": 170057,
+            "loaded": true,
+            "geometryFeatures": null,
+            "coordinateScalars": 510171,
+            "finitePositions": true,
+            "distinctFillColors": 252
+          }
+        ]
+      },
+      {
+        "box": {
+          "x": 1060,
+          "y": 202,
+          "width": 516,
+          "height": 516,
+          "top": 202,
+          "right": 1576,
+          "bottom": 718,
+          "left": 1060
+        },
+        "layers": [
+          {
+            "id": "polys__binary",
+            "count": 4249536,
+            "loaded": true,
+            "geometryFeatures": 170057,
+            "coordinateScalars": 8499072,
+            "finitePositions": true,
+            "distinctFillColors": 253
+          },
+          {
+            "id": "detail_transcripts",
+            "count": 164794,
+            "loaded": true,
+            "geometryFeatures": null,
+            "coordinateScalars": 494382,
+            "finitePositions": true,
+            "distinctFillColors": 256
+          },
+          {
+            "id": "centroids",
+            "count": 170057,
+            "loaded": true,
+            "geometryFeatures": null,
+            "coordinateScalars": 510171,
+            "finitePositions": true,
+            "distinctFillColors": 252
+          }
+        ]
+      }
+    ],
+    "cachedArrowMatchesIPC": true,
+    "cachedArrowScalarCounts": {
+      "cells": 2890969,
+      "transcripts": 988764
+    },
+    "arrowScalarsCompared": 3879733
+  },
+  "settings": {
+    "DBLENS_DEMO_DB": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/GiottoDB/WTA_Preview_FFPE_Breast_Cancer_xenium.duckdb",
+    "DBLENS_TRANSCRIPT_FILE": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/mosaicgl/transcripts.parquet",
+    "DBLENS_CELL_SUMMARY": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/outputs/examples/atera_cell_summary/atera_cell_transcript_summary.parquet",
+    "DBLENS_ROI_CELL_ID": "ecadncbn-1",
+    "DBLENS_ROI_HALF_WIDTH": "40",
+    "DBLENS_MAX_TRANSCRIPTS": "500000",
+    "DBLENS_HIDE_CONTROLS": "true",
+    "DBLENS_MAIN_PANEL_PX": "1000",
+    "DBLENS_ZOOM_PANEL_PX": "420",
+    "DBLENS_DETAIL_PANEL_PX": "520",
+    "DBLENS_DETAIL_TOP_PX": "160"
+  },
+  "cell_summary": {
+    "path": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/outputs/examples/atera_cell_summary/atera_cell_transcript_summary.parquet",
+    "md5": "85d5db3ae2fafbfdce49bf60c104d837",
+    "provenance": {
+      "source": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/mosaicgl/transcripts.parquet",
+      "source_bytes": 10104553914,
+      "source_mtime": "2026-05-26T18:05:53-0400",
+      "filters": "cell_id IS NOT NULL AND cell_id <> 'UNASSIGNED' AND qv >= 20 AND is_gene",
+      "duckdb_version": "1.5.1",
+      "elapsed_s": 4.99844694137573,
+      "output": "atera_cell_transcript_summary.parquet",
+      "output_md5": "85d5db3ae2fafbfdce49bf60c104d837",
+      "cells": 170055,
+      "transcripts": 501379837,
+      "n_transcripts_min": 2,
+      "n_transcripts_median": 2116,
+      "n_transcripts_max": 26078,
+      "created_utc": "2026-09-15T05:57:30Z"
+    }
+  },
+  "source_sha256": {
+    "r-package/examples/06_in_situ_zoom_overlay_transcripts_interactive.R": "76eb9a1c5ca76c3dc03df62a8f9049f54753ec4c0963c500ec64b222094fd2c6",
+    "r-package/inst/htmlwidgets/lib/mosaic_gl/mosaic_gl-bundle.js": "d67b6842aa2fb7234c60c1ba0ec67e54adcad0abdd2043c9d692bbb8a39aae05",
+    "scripts/export-paper-example.R": "3f630e7c67946a5abc174705c85ada52d538caf1f38c2ced58714c26dc7d2f21"
+  },
+  "capture_scripts_sha256": {
+    "capture_insitu_browser.cjs": "41fff59e48eece9040d3795c65b2696edc8f86f5d9481fd3a202c39453b44542",
+    "capture_insitu_panel.py": "ff3c35115eda7a95c2f0d3f1ea0db14aa8eebe10a1ba0824541a3e229e13eab4",
+    "measure_centroid_pixels.py": "508190865cc32ad783b9154780ac10cf73dc78e52cf979e3701fbbb6fcefbf59",
+    "verify_runtime_source.R": "3a5937f5414472ff4fca2cec420884adc67a1a3aacf46341e6dd6199c3701f37",
+    "build_atera_cell_summary.R": "63d4f2c194d16edb62a57e4e3cfbfacb51ef622fc28f5f48d060a490820d06f1"
+  },
+  "runtime_files_sha256": {
+    "DESCRIPTION": "c20cc2fc0f14a49173ccf53eaa3334e7406af78c17b74cf6d6f20e98a6d95ef4",
+    "R/dbVisuals.rdb": "93431f3ff2d9e5f8bd6d0d6b1edc8a55a37943b452a1ab700f7863cb955dbed1",
+    "R/dbVisuals.rdx": "9003eb1f5a9c53f9a9eeede0064ec1e1c1a8f7b79b67e2ee6a8dd9abc2959638",
+    "htmlwidgets/lib/mosaic_gl/mosaic_gl-bundle.js": "d67b6842aa2fb7234c60c1ba0ec67e54adcad0abdd2043c9d692bbb8a39aae05"
+  },
+  "runtime_source_identity": {
+    "package": "dbVisuals",
+    "version": "0.1.0",
+    "library": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/geometry-benchmark-repro/.benchmark-library/dbVisuals",
+    "source_root": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package",
+    "functions_checked": 69,
+    "function_mismatches": [],
+    "assets_checked": 4,
+    "asset_mismatches": [],
+    "source_sha256": {
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/dbproject_utils.R": "69bf7a5fcab6122948df5443c99f9731ef8c7d74364b644f64dccc2c8e50b13b",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/htmlwidget_export.R": "0782adccf70fdaae6b0193518da559f1e768909732c5080cc7f07a26b34f969a",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/hydrate.R": "4fa20058a924b8d5e27a5a57bd963960bde9c80dddf33dad2c2bf980a52e0355",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/install_dbvisuals_deps.R": "2b8ba2d7e9b450e7c9607250bd472fc2b5596ba00ef7408ff9d4febccc4233a2",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/launchBrowser.R": "63c5566a42fba5dbc0c034187ea77ce3b6b6b45296882aacb77aeb5878623d94",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/mosaic_gl.R": "f1a53583a8d535380e2259e3ad9e6b42e9d9a2a86051da6dd123e2aa257db51a",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/R/spec.R": "72ca75d5fbf1b247e7c0d029d9a7644e836fb7c85c8eb308161906a8ceaba994",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/inst/htmlwidgets/lib/mosaic_gl/mosaic_gl-bundle.js": "d67b6842aa2fb7234c60c1ba0ec67e54adcad0abdd2043c9d692bbb8a39aae05",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/inst/htmlwidgets/lib/mosaic_gl/mosaic_gl.css": "d92eb1cac17066083707df242e5ffd0ed5db2c7a3971cb736d18680b72cb6139",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/inst/htmlwidgets/mosaic_gl.js": "960d5c70bb68a87a67c64e4ca857264a15f44ccb4d65e080fe2154515e4ab58c",
+      "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package/inst/htmlwidgets/mosaic_gl.yaml": "1d19d3f7497c1adff4c39e5e8f5f73e0112ec268d0cd2ace3c94ecbb0eae682b"
+    }
+  },
+  "export_html_sha256": "3f5542b17d811e6435d1acc2141ebb5463ecb086e709afc197c7a66ab4b53e7d",
+  "export_bundle_sha256": {
+    "insitu_files/mosaic_gl-bundle-0.2.12/mosaic_gl-bundle.js": "d67b6842aa2fb7234c60c1ba0ec67e54adcad0abdd2043c9d692bbb8a39aae05"
+  },
+  "data_source": "10x Genomics Atera WTA FFPE Human Breast Cancer preview; full GiottoDB and transcript parquet inputs supplied locally",
+  "data_inputs": {
+    "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/GiottoDB/WTA_Preview_FFPE_Breast_Cancer_xenium.duckdb": {
+      "bytes": 1075851264,
+      "mtime_ns": 1778877371316122901
+    },
+    "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/mosaicgl/transcripts.parquet": {
+      "bytes": 10104553914,
+      "mtime_ns": 1779833153643367972
+    }
+  },
+  "guards": {
+    "export": {
+      "command": [
+        "Rscript",
+        "--vanilla",
+        "scripts/export-paper-example.R",
+        "insitu",
+        "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/outputs/verification/panel_c_20261016/export"
+      ],
+      "cwd": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2",
+      "started_utc": "2026-10-16T13:52:49.054295+00:00",
+      "r_gc_mem_grow": "default",
+      "wall_limit_seconds": 600.0,
+      "footprint_limit_bytes": 10737418240,
+      "enumeration": "pgid+ppid-tree (memory_monitor.members)",
+      "monitor_sha256": "6128678e2b4393072d6a9b1eee4b1d2d9d68b568911ce8bf397ee81bea9bce3f",
+      "pid": 750,
+      "exit_code": 0,
+      "outcome": "exited",
+      "elapsed_s": 14.034566916991025,
+      "wall_seconds": 14.034833,
+      "sleep_seconds": 0.00026154199651706733,
+      "peak_group_footprint_bytes": 2045169216,
+      "remaining_group_pids": [],
+      "finished_utc": "2026-10-16T13:53:03.089128+00:00"
+    },
+    "browser": {
+      "command": [
+        "node",
+        "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/scripts/capture_insitu_browser.cjs",
+        "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper/outputs/verification/panel_c_20261016/export"
+      ],
+      "cwd": "/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/paper",
+      "started_utc": "2026-10-16T13:53:03.155848+00:00",
+      "r_gc_mem_grow": "default",
+      "wall_limit_seconds": 600.0,
+      "footprint_limit_bytes": 8589934592,
+      "enumeration": "pgid+ppid-tree (memory_monitor.members)",
+      "monitor_sha256": "6128678e2b4393072d6a9b1eee4b1d2d9d68b568911ce8bf397ee81bea9bce3f",
+      "pid": 776,
+      "exit_code": 0,
+      "outcome": "exited",
+      "elapsed_s": 32.07827070800704,
+      "wall_seconds": 32.078517,
+      "sleep_seconds": 0.00024329199921879763,
+      "peak_group_footprint_bytes": 4615595352,
+      "remaining_group_pids": [],
+      "finished_utc": "2026-10-16T13:53:35.234365+00:00"
+    }
+  },
+  "captured_utc": "2026-10-16T13:53:35.803417+00:00",
+  "visual_review": "reviewed 2026-10-16: recaptured with dbVisuals 0.1.0; the screenshot is byte-identical (md5 50ca656b...) to the 0.1.0.9003 capture reviewed 2026-09-19 (task-735), and the grey-restyled image was viewed again: full tissue coloured by log10 transcripts per cell, every cell in the ROI inset carries its transcripts, detail view shows transcripts and coloured centroids, no interface controls visible. Centroid pixel measurements unchanged (0% near-black, median colour difference 29 to surround).",
+  "clean": {
+    "file": "deckgl_atera_transcripts_clean.png",
+    "md5": "4ad6728b84ae046e8012c40cc04909a6"
+  },
+  "clean_visual_review": "reviewed 2026-10-16: byte-identical (md5 4ad6728b...) to the image reviewed 2026-10-05 (task-227); viewed again: red ROI rectangles and thinned connector lines, hairline grey frames on the Region and Detail views."
+}

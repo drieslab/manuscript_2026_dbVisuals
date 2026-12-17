@@ -1,0 +1,40 @@
+{
+  "applicationCommit": "294016171a82aa277421376ca5262ca08800a82b",
+  "capturedUtc": "2026-09-30T16:10:20.708Z",
+  "mode": "standalone DuckDB-WASM; no AI",
+  "browser": "149.0.7827.55",
+  "url": "http://127.0.0.1:5187/",
+  "input": "outputs/examples/panel_b_points.csv",
+  "inputMd5": "f16c4580583c7f16c183a7b7aed0a6e0",
+  "sourceRows": 3500,
+  "selectedRowsBefore": 3500,
+  "selectedRowsAfter": 475,
+  "observedHistogramTotal": 475,
+  "independentSelectionBounds": {
+    "minX": 6530.335193141748,
+    "maxX": 6716.000565194532,
+    "minY": -5024.894463727591,
+    "maxY": -4824.947139978439
+  },
+  "histogramHeight": 370,
+  "viewport": {
+    "width": 1080,
+    "height": 900
+  },
+  "deviceScaleFactor": 2,
+  "clip": {
+    "x": 61,
+    "y": 60,
+    "width": 1007,
+    "height": 466
+  },
+  "pixels": {
+    "gold": 37754,
+    "grey": 141472
+  },
+  "errors": [],
+  "failedResponses": [],
+  "aiRequests": [],
+  "screenshot": "canvas_dashboard_runtime.png",
+  "screenshotMd5": "361296c914a998090970be9020365890"
+}

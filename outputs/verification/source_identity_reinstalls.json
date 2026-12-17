@@ -1,0 +1,10 @@
+[
+  {
+    "package": "dbVisuals",
+    "reason": "The benchmark library's dbVisuals was reinstalled on 2026-09-18 after run set 9008 was measured. The identity file hashed into every run manifest records its install time, so the reinstall changed that hash although every source file it covers is unchanged. Replacing only installed_utc in the identity below reproduces the hash recorded by the 9008 runs.",
+    "identity_json": "{\n  \"package\": \"dbVisuals\",\n  \"version\": \"0.1.0.9003\",\n  \"source_dir\": \"/Users/timurrizvanov/Desktop/Dries_Lab/R packages/DBviz/dbVisuals/dbVisuals2/r-package\",\n  \"installed_utc\": \"2026-09-18T13:34:01Z\",\n  \"source_sha256\": {\n    \"DESCRIPTION\": \"daf29b5cc6e5712ce4ac902d8c23bf15906ed8f99faab3f7e292417f5d7157b2\",\n    \"R/dbproject_utils.R\": \"69bf7a5fcab6122948df5443c99f9731ef8c7d74364b644f64dccc2c8e50b13b\",\n    \"R/htmlwidget_export.R\": \"0782adccf70fdaae6b0193518da559f1e768909732c5080cc7f07a26b34f969a\",\n    \"R/hydrate.R\": \"4fa20058a924b8d5e27a5a57bd963960bde9c80dddf33dad2c2bf980a52e0355\",\n    \"R/install_dbvisuals_deps.R\": \"2318295ae03b62680fb4ea394f14bd63cad182b72502145e1ac6875daf736746\",\n    \"R/launchBrowser.R\": \"ffed6df057addc3aa5f8e6c16b8fa42f1865869f2e946140f6e1b1d2ccaa5687\",\n    \"R/mosaic_gl.R\": \"8cda0c7857e84d2fd161f56d52f7fc45189dcab29b66a0343139ebe80ddc323e\",\n    \"R/spec.R\": \"3b5dbac2c6c1243c230fd611853f156ddbf93b31360fe9c69676610b6b820c3a\",\n    \"inst/htmlwidgets/lib/mosaic_gl/mosaic_gl-bundle.js\": \"5e977bafa214bda5098fd23fb64286ce6e93d80e992abdfdbd6f091a8b30bf68\",\n    \"inst/htmlwidgets/lib/mosaic_gl/mosaic_gl.css\": \"d92eb1cac17066083707df242e5ffd0ed5db2c7a3971cb736d18680b72cb6139\",\n    \"inst/htmlwidgets/mosaic_gl.js\": \"960d5c70bb68a87a67c64e4ca857264a15f44ccb4d65e080fe2154515e4ab58c\",\n    \"inst/htmlwidgets/mosaic_gl.yaml\": \"41628c9fd83f327a25c5918d604fd6a06e1b832d1fc74477ca6453d0d21c0386\"\n  }\n}\n",
+    "installed_utc_then": "2026-09-17T01:43:51Z",
+    "md5_then": "9663fb9ce2a29f8b9a36b57967b8f033",
+    "md5_now": "5017c8484bbf4f802d4601dc6e2966ad"
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "built_utc": "2026-12-17T22:00:03.702151+00:00",
+  "pdf": "application_note_draft.pdf",
+  "pages": 4,
+  "body_headings_verified": [
+    "introduction",
+    "implementation",
+    "startup",
+    "linked selection",
+    "polygon geometry",
+    "biological use case",
+    "data availability",
+    "references"
+  ],
+  "pdf_sha256": "0ce90ffc9f8ed0804c9b053d88dfd7089f9a30f27056b8c2858a68f29359c009",
+  "run_started_utc": {
+    "geometry": "2026-10-16T06:09:33Z",
+    "geometry_static": "2026-10-16T06:33:19Z",
+    "linked_selection": "2026-10-16T06:34:36Z",
+    "memory": "2026-10-16T05:38:34Z",
+    "payload": "2026-10-16T06:34:11Z",
+    "points": "2026-10-16T05:38:36Z",
+    "points_5m": "2026-10-16T05:52:00Z",
+    "points_large": "2026-10-16T06:01:36Z"
+  },
+  "supplement": "supplementary.pdf",
+  "supplement_pages": 2,
+  "supplement_sha256": "eef29e41f6dc92b93485442d8d0e9338d15bd6f47b1c0a126671829be301b8ec",
+  "preprint": "preprint.pdf",
+  "preprint_pages": 6,
+  "preprint_sha256": "00426bca7bc40f45e00f0fda2f6c7b7ad17bd20dccdb355ee85907a57d89bbb4",
+  "figure_md5": "2620bb5d1ec0a0e431448ea2788b13ef",
+  "evidence_sha256": "34e355581d38eba067d31351cbf3bc8e87d16dbd766f106f8ec9ff1c718c04ae",
+  "visual_review": "required separately; not inferred from compilation"
+}
