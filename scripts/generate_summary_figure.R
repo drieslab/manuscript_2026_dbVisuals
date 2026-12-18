@@ -13,6 +13,12 @@ suppressPackageStartupMessages({
   library(scales)
 })
 
+# cowplot sizes legends on its null device (PDF, Helvetica metrics by default),
+# but ragg draws them with the system sans font. Where that font is wider, the
+# legend columns come out too narrow and labels run into the next key
+# (Figure 1D, Startup). Measure with ragg so the layout matches the drawing.
+cowplot::set_null_device("agg")
+
 cmd_args <- commandArgs(trailingOnly = FALSE)
 file_arg <- cmd_args[startsWith(cmd_args, "--file=")]
 script_dir <- if (length(file_arg) > 0L) {
