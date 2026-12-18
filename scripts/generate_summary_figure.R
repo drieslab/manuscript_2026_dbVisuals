@@ -95,7 +95,7 @@ save_deckgl_hierarchical_panel <- function() {
   # dbVisuals' examples/06_in_situ_zoom_overlay_transcripts_interactive.R
   # (cell polygons + centroids + per-transcript dots, ROI and detail insets).
   # The figure draws a second screenshot of that same page in which the inset
-  # frames are thin grey; the red ROI rectangles and connector lines stay.
+  # frames are thin grey and the red ROI rectangles are retained.
   input_png <- file.path(panel_dir, "deckgl_atera_transcripts.png")
   if (!file.exists(input_png)) {
     stop("Required transcript viewer capture is missing: ", input_png)
@@ -178,24 +178,6 @@ trimmed_image_plot <- function(path, fuzz = 4, resize = NULL, label = NULL, labe
   p
 }
 
-# Takes one path per benchmark run. The point sweep is split in two -- n <= 1M and
-# n = 5M run as separate processes, because carrying both in one R session makes
-# the 5M block swap -- and each run is gated on its own manifest, so Panel C is
-# assembled from both rather than from one merged file.
-summarise_runtime <- function(raw_paths) {
-  dplyr::bind_rows(lapply(raw_paths, function(p)
-    readr::read_csv(p, show_col_types = FALSE))) %>%
-    filter(ok) %>%
-    group_by(method, n_points) %>%
-    summarise(
-      n = dplyr::n(),
-      median_ms = median(total_ms),
-      ci_lo = quantile(total_ms, .25),
-      ci_hi = quantile(total_ms, .75),
-      .groups = "drop"
-    )
-}
-
 summarise_fps <- function(raw_path) {
   fps_raw <- readr::read_csv(raw_path, show_col_types = FALSE) %>%
     filter(ok)
@@ -215,217 +197,42 @@ summarise_fps <- function(raw_path) {
     )
 }
 
-make_runtime_plot <- function(summary_df, method_map, color_map, title,
-                              dashed = character(0), legend_rows = 1) {
-  linetypes <- setNames(
-    ifelse(unname(unlist(method_map)) %in% dashed, "22", "solid"),
-    unname(unlist(method_map))
-  )
-  plot_df <- summary_df %>%
-    filter(method %in% names(method_map)) %>%
-    mutate(
-      label = recode(method, !!!method_map),
-      label = factor(label, levels = unname(unlist(method_map)))
-    )
+make_benchmark_plot <- function(paths, measure, method_map, y_label, x_ticks, y_ticks) {
+  labels <- unname(method_map)
+  color_map <- c("ggplot2 PNG" = "#D55E00", "plotly WebGL" = "#8C6D31", "vitessceR (startup only)" = "#CC79A7",
+                 "rDeckgl (JSON rows)" = "#0072B2", "rDeckgl (Arrow file)" = "#0072B2",
+                 "dbVisuals (R widget)" = "#009E73")
+  linetypes <- setNames(ifelse(labels == "rDeckgl (JSON rows)", "22", "solid"), labels)
+  plot_df <- bind_rows(lapply(paths, readr::read_csv, show_col_types = FALSE)) %>%
+    filter(ok, method %in% names(method_map)) %>%
+    mutate(label = factor(method_map[method], levels = labels), value = {{ measure }}) %>%
+    group_by(label, n_points) %>%
+    summarise(mid = median(value), lo = quantile(value, .25), hi = quantile(value, .75),
+              .groups = "drop")
 
-  ggplot(plot_df, aes(n_points, median_ms / 1000, color = label, fill = label)) +
-    # The quartile ribbons are narrow: at this panel size most are thinner than
-    # the median line, so the line is kept thin and the caption says so rather
-    # than promising shading the reader cannot see.
-    geom_ribbon(
-      aes(ymin = pmax(0.02, ci_lo / 1000), ymax = ci_hi / 1000),
-      alpha = 0.3,
-      linewidth = 0,
-      show.legend = FALSE
-    ) +
+  ggplot(plot_df, aes(n_points, mid, color = label, fill = label)) +
+    geom_ribbon(aes(ymin = lo, ymax = hi), alpha = 0.3, linewidth = 0, show.legend = FALSE) +
     geom_line(aes(linetype = label), linewidth = 0.6) +
     geom_point(size = 1.9, show.legend = FALSE) +
-    scale_x_log10(labels = label_number(scale_cut = cut_short_scale())) +
+    scale_x_log10(breaks = x_ticks,
+                  labels = label_number(scale_cut = cut_short_scale())) +
     # Without a little extra room the lowest marker is cut flat by the panel floor.
-    scale_y_log10(labels = label_number(accuracy = 0.01), expand = expansion(mult = 0.075)) +
+    scale_y_log10(breaks = y_ticks, labels = label_number(), expand = expansion(mult = 0.075)) +
     scale_color_manual(values = color_map, drop = FALSE) +
     scale_fill_manual(values = color_map, drop = FALSE) +
     # Same name and labels as the colour scale, so the two merge into one key
     # that shows the dashed series as dashed.
     scale_linetype_manual(values = linetypes, drop = FALSE) +
     labs(
-      title = title,
       x = "Number of points",
-      y = "Seconds (log)",
+      y = y_label,
       color = NULL,
       linetype = NULL
     ) +
-    guides(color = guide_legend(nrow = legend_rows, byrow = TRUE),
-           linetype = guide_legend(nrow = legend_rows, byrow = TRUE)) +
+    guides(color = guide_legend(nrow = 1), linetype = guide_legend(nrow = 1)) +
     theme_panel() +
-    theme(
-      legend.position = "bottom",
-      legend.box.spacing = unit(0, "pt"),
-      # Six entries in three columns must fit the half-width panel: start the
-      # key at the plot's left edge rather than centring it under the axes.
-      legend.key.width = unit(16, "pt"),
-      legend.key.spacing.x = unit(4, "pt"),
-      legend.location = "plot",
-      legend.justification = "left"
-    )
-}
-
-# Peak physical footprint of the R process per workflow, one fresh process per
-# observation (benchmarks/memory/run_memory_matrix.py). Runs stopped by the
-# external guard are drawn as crosses at the footprint they had reached; for
-# those methods a least-squares line through the completed sizes is extended,
-# dashed, to the installed memory and labelled as a fit, never as a measurement.
-make_peak_memory_plot <- function(raw_path, machine_bytes = 16 * 1024^3) {
-  # Three workflows: two that hydrate rows in R against dbVisuals, which lets
-  # DuckDB export the file. The rDeckgl and rMosaic rows of the matrix are not
-  # drawn; the text and the supplement report them.
-  labels <- c(
-    ggplot2 = "ggplot2 PNG",
-    plotly_webgl = "plotly WebGL",
-    dbvisuals_arrow_file = "dbVisuals R viewer"
-  )
-  colors <- c(
-    "ggplot2 PNG" = "#D55E00",
-    "plotly WebGL" = "#8C6D31",
-    "dbVisuals R viewer" = "#009E73"
-  )
-  # Rows pass through R in these workflows; their linear fits are extended to
-  # the machine's memory and labelled as fits (same rule as the evidence script).
-  r_hydrating <- c("ggplot2", "plotly_webgl")
-  raw <- readr::read_csv(raw_path, show_col_types = FALSE) %>%
-    filter(method %in% names(labels)) %>%
-    mutate(label = factor(unname(labels[method]), levels = unname(labels)))
-  # The R peak is the kernel's lifetime maximum when the harness recorded it
-  # (second-generation runs), as in the text; older runs fall back to the
-  # sampled maximum.
-  if (!"r_peak_hwm_bytes" %in% names(raw)) raw$r_peak_hwm_bytes <- NA_real_
-  raw <- raw %>% mutate(peak_bytes = dplyr::coalesce(r_peak_hwm_bytes, r_peak_bytes))
-  completed <- raw %>% filter(ok) %>%
-    group_by(label, method, n_points) %>%
-    summarise(peak = median(peak_bytes), .groups = "drop")
-  # Stopped runs are drawn at the R footprint at the stop (same quantity as the
-  # completed points), not at the R+browser group total that tripped the guard.
-  stopped <- raw %>% filter(!ok) %>%
-    group_by(label, method, n_points) %>%
-    summarise(peak = median(r_peak_bytes), .groups = "drop")
-  x_max <- max(raw$n_points) * 2
-  fits <- bind_rows(lapply(split(completed, completed$method), function(d) {
-    d <- filter(d, n_points >= 1e6)
-    if (nrow(d) < 2L || !(d$method[[1]] %in% r_hydrating)) return(NULL)
-    fit <- stats::lm(peak ~ n_points, data = d)
-    slope <- stats::coef(fit)[[2]]
-    if (!is.finite(slope) || slope <= 0) return(NULL)
-    limit_n <- (machine_bytes - stats::coef(fit)[[1]]) / slope
-    tibble::tibble(method = d$method[[1]], label = d$label[[1]], limit_n = limit_n,
-      n_points = seq(max(d$n_points), min(limit_n, x_max), length.out = 60)) %>%
-      mutate(peak = stats::predict(fit, newdata = tibble::tibble(n_points = n_points)))
-  }))
-  limits <- if (nrow(fits)) distinct(fits, method, label, limit_n) else tibble::tibble()
-  y_max <- machine_bytes / 1e9 * 2.2
-  p <- ggplot(completed, aes(n_points, peak / 1e9, color = label)) +
-    geom_hline(yintercept = machine_bytes / 1e9, color = "#8A3A00", linewidth = 0.5, linetype = "22") +
-    annotate("text", x = x_max, y = machine_bytes / 1e9 * 1.3,
-             label = sprintf("%g GiB installed memory (%.1f GB)", machine_bytes / 1024^3, machine_bytes / 1e9),
-             hjust = 1, vjust = 0, size = 3.4, color = "#8A3A00") +
-    geom_line(linewidth = 0.85) +
-    geom_point(size = 1.9, show.legend = FALSE)
-  if (nrow(fits)) {
-    limits <- limits %>% arrange(limit_n) %>%
-      mutate(beyond = limit_n > x_max,
-             text = paste0(label_number(scale_cut = cut_short_scale(), accuracy = 1)(limit_n),
-                           " points (", label, ifelse(beyond, ", beyond the axis", ""), ")"))
-    # The intercepts are quoted in the manuscript text; repeating them inside
-    # the panel only cost plot height.
-    message("dashed fits meet the installed memory near: ", paste(limits$text, collapse = ", "))
-    p <- p + geom_line(data = fits, linewidth = 0.7, linetype = "22", show.legend = FALSE) +
-      geom_point(data = filter(limits, !beyond), inherit.aes = FALSE,
-        aes(x = limit_n, y = machine_bytes / 1e9, color = label),
-        shape = 21, size = 2.6, stroke = 1, fill = "white", show.legend = FALSE)
-  }
-  if (nrow(stopped)) {
-    # Stopped runs that share a size can differ by less than the height of a
-    # cross, so markers at one size are drawn slightly apart in x.
-    stopped <- stopped %>%
-      arrange(n_points, peak) %>%
-      group_by(n_points) %>%
-      mutate(x_shown = n_points * 1.08^(dplyr::row_number() - (dplyr::n() + 1) / 2)) %>%
-      ungroup()
-    p <- p + geom_point(data = stopped, aes(x = x_shown), shape = 4, size = 2.9, stroke = 1.2,
-                        show.legend = FALSE)
-  }
-  p +
-    # Ticks at the sizes that were measured, so no labelled position is a size
-    # the experiment never ran.
-    scale_x_log10(breaks = sort(unique(raw$n_points)),
-                  labels = label_number(scale_cut = cut_short_scale()), limits = c(NA, x_max)) +
-    scale_y_log10(labels = label_number(accuracy = 0.1), limits = c(0.08, y_max),
-                  breaks = c(0.1, 0.3, 1, 3, 10, 30)) +
-    scale_color_manual(values = colors, drop = FALSE) +
-    labs(
-      title = "Peak R process memory",
-      x = "Number of points", y = "GB (log scale)", color = NULL
-    ) +
-    guides(color = guide_legend(nrow = 1, byrow = TRUE)) +
-    theme_panel() +
-    theme(legend.position = "bottom", legend.box.spacing = unit(0, "pt"),
-          plot.caption = element_text(hjust = 0, size = 10, colour = "#333333", margin = margin(t = 4)),
-          plot.caption.position = "plot",
-          plot.margin = margin(6, 6, 6, 22))
-}
-
-# Brush-to-linked-view latency (benchmarks/linked_selection): medians over the
-# brushes after the first, quartile ribbons, per workflow; the linked histogram
-# solid and the map dashed. The first brush of each page also builds Mosaic's
-# crossfilter index; it stays in the evidence file, not in the line.
-LINKED_LABELS <- c(dbvisuals = "dbVisuals R viewer", rmosaic_native = "rMosaic (R DuckDB)",
-                   rmosaic_wasm = "rMosaic (DuckDB-Wasm)")
-LINKED_COLOURS <- c("dbVisuals R viewer" = "#009E73", "rMosaic (R DuckDB)" = "#56B4E9",
-                    "rMosaic (DuckDB-Wasm)" = "#E69F00")
-make_linked_plot <- function(raw_path) {
-  summary <- readr::read_csv(raw_path, show_col_types = FALSE) %>%
-    # The Shiny + ggplot2 probe could stop before the requested brush ended.
-    filter(ok, !first_brush, workflow %in% names(LINKED_LABELS)) %>%
-    group_by(workflow, n_points, endpoint) %>%
-    summarise(median_ms = median(latency_ms), q1 = quantile(latency_ms, .25),
-              q3 = quantile(latency_ms, .75), .groups = "drop") %>%
-    mutate(label = factor(unname(LINKED_LABELS[workflow]), levels = unname(LINKED_LABELS)),
-           view = factor(ifelse(endpoint == "map", "map", "linked histogram"),
-                         levels = c("linked histogram", "map")),
-           series = interaction(label, view))
-  ggplot(summary, aes(n_points, median_ms, colour = label, fill = label, group = series)) +
-    # 100 ms, the update time Mosaic's authors treat as interactive.
-    geom_hline(yintercept = 100, linetype = "dotted", colour = "grey45", linewidth = 0.4) +
-    annotate("text", x = min(summary$n_points), y = 100, label = "100 ms", hjust = 0, vjust = -0.5,
-             size = 3, colour = "grey35") +
-    geom_ribbon(aes(ymin = q1, ymax = q3), alpha = 0.25, linewidth = 0, show.legend = FALSE) +
-    geom_line(aes(linetype = view), linewidth = 0.6) +
-    geom_point(size = 1.9, show.legend = FALSE) +
-    # The two rMosaic backends can have identical medians, which would hide one
-    # line under the other; R DuckDB is ringed so both stay visible.
-    geom_point(data = filter(summary, workflow == "rmosaic_native"), shape = 21, size = 3.6,
-               stroke = 0.9, fill = NA, show.legend = FALSE) +
-    scale_x_log10(breaks = sort(unique(summary$n_points)),
-                  labels = label_number(scale_cut = cut_short_scale())) +
-    scale_y_log10(labels = label_number(big.mark = ","), expand = expansion(mult = 0.075)) +
-    scale_colour_manual(values = LINKED_COLOURS, drop = FALSE) +
-    scale_fill_manual(values = LINKED_COLOURS, drop = FALSE) +
-    # The solid/dashed key is in the panel's footnote; a second legend row would
-    # not fit beside the startup panel's.
-    scale_linetype_manual(values = c("linked histogram" = "solid", map = "22"), guide = "none") +
-    labs(title = "Brush to linked update", x = "Number of points", y = "Milliseconds (log)",
-         colour = NULL) +
-    guides(colour = guide_legend(nrow = 2, byrow = TRUE)) +
-    theme_panel() +
-    theme(legend.position = "bottom", legend.box.spacing = unit(0, "pt"))
-}
-
-# Placeholder drawn only while a run set without the linked-selection stage is
-# promoted; the manuscript text shows matching markers.
-make_pending_plot <- function(title, note) {
-  ggplot() +
-    annotate("text", x = 0.5, y = 0.5, label = note, size = 4.2, colour = "#8A3A00") +
-    xlim(0, 1) + ylim(0, 1) + labs(title = title) + theme_void(base_size = 14) +
-    theme(plot.title = element_text(face = "bold"))
+    theme(legend.position = "none", legend.text = element_text(size = 10.5),
+          legend.key.width = unit(16, "pt"), legend.key.spacing.x = unit(6, "pt"))
 }
 
 # Supplementary Figure S1: peak physical memory of each workflow's R process
@@ -560,8 +367,7 @@ heading <- function(number, title, x, y) {
   text(title, x + 0.032, y, 15, bold = TRUE)
 }
 
-text("B", 0.025, 0.951, 15, bold = TRUE)
-text("dbVisuals Canvas \u00b7 DuckDB-WASM", 0.073, 0.948, 15, muted)
+text("B", 0.015, 0.951, 15, bold = TRUE)
 
 image_width <- 0.650
 image_height <- image_width * 12 / (info$width / info$height) / 4.2
@@ -611,18 +417,11 @@ dev.off()
 
 scene <- image_read(deckgl_hierarchical_png)
 
-# Panel C is the viewer's own layout: the section with its two inset views.
-# Deck positions come from the capture's provenance (CSS pixels; the widget's
-# origin is the main deck's corner), so each label sits over its own view.
+# Use the recorded deck bounds to crop three views from the same capture.
 capture <- jsonlite::read_json(file.path(panel_dir, "deckgl_atera_transcripts.json"), simplifyVector = TRUE)
 deck <- capture$state$decks$box
-deck_left <- (deck$x - deck$x[1]) * capture$device_scale_factor
-deck_width <- deck$width * capture$device_scale_factor
-drawn <- rowSums(png::readPNG(deckgl_hierarchical_png)[, , 1:3], dims = 2) < 2.97
-rows <- range(which(rowSums(drawn) > 0)); cols <- range(which(colSums(drawn) > 0))
-scene <- image_crop(scene, geometry_area(diff(cols) + 1, diff(rows) + 1, cols[1] - 1, rows[1] - 1), repage = TRUE)
-label_centre <- c(Tissue = (cols[1] + deck_left[2]) / 2, Region = deck_left[2] + deck_width[2] / 2,
-                  Detail = deck_left[3] + deck_width[3] / 2)
+left <- deck$x - deck$x[1]
+top <- deck$y - deck$y[1]
 # The same rule the viewer example applies to the same summary: a viridis ramp
 # over log10 transcripts per cell, clipped at the 2nd and 98th percentiles.
 con <- dbConnect(duckdb())
@@ -631,25 +430,32 @@ cell_counts <- dbGetQuery(con, sprintf("SELECT n_transcripts FROM read_parquet('
 dbDisconnect(con, shutdown = TRUE)
 fill_range <- stats::quantile(log10(cell_counts), c(0.02, 0.98), names = FALSE)
 
-ink <- "#182638"; muted <- "#526477"
 inch <- function(x) unit(x, "in")
-scene_left <- 0.3; scene_width <- 11.4; scene_bottom <- 0.75
-scene_height <- scene_width * (diff(rows) + 1) / (diff(cols) + 1)
-ragg::agg_png(panel_c, width = 12, height = scene_bottom + scene_height + 0.8, units = "in", res = 300, background = "white")
+ragg::agg_png(panel_c, width = 12, height = 3.8167, units = "in", res = 300, background = "white")
 grid.newpage()
 grid.text("C", x = 0.015, y = unit(1, "npc") - inch(0.06), just = c("left", "top"), gp = gpar(fontsize = 15, fontface = "bold"))
-grid.text("10x Atera WTA · FFPE breast cancer preview (R viewer)", x = 0.06, y = unit(1, "npc") - inch(0.06),
-          just = c("left", "top"), gp = gpar(fontsize = 14, col = muted))
-grid.raster(as.raster(scene), inch(scene_left), inch(scene_bottom), inch(scene_width), inch(scene_height),
-            just = c("left", "bottom"), interpolate = TRUE)
-grid.text(names(label_centre), inch(scene_left + scene_width * (label_centre - cols[1]) / (diff(cols) + 1)),
-          inch(scene_bottom + scene_height + 0.16), gp = gpar(fontsize = 14, fontface = "bold", col = muted))
-grid.text("Cell fill: log10(transcripts / cell)", inch(scene_left), inch(0.48), just = "left",
-          gp = gpar(fontsize = 12, col = muted))
-bar_left <- 3.6; bar_width <- 3.2
-grid.raster(matrix(grDevices::hcl.colors(256, "viridis"), nrow = 1), inch(bar_left), inch(0.48),
-            inch(bar_width), inch(0.16), just = "left", interpolate = FALSE)
-grid.text(sprintf(c("\u2264 %.2f", "\u2265 %.2f"), fill_range), inch(bar_left + c(0, bar_width)), inch(0.22),
+view <- function(label, x, width, height, x0, y0, pixels) {
+  crop <- round(c(pixels, pixels * height / width, x0, y0) * capture$device_scale_factor)
+  tile <- image_crop(scene, geometry_area(crop[1], crop[2], crop[3], crop[4]), repage = TRUE)
+  grid.text(label, inch(x), inch(3.57), gp = gpar(fontsize = 14, fontface = "bold", col = muted))
+  grid.raster(as.raster(tile), inch(x), inch(3.4), inch(width), inch(height), just = c("centre", "top"))
+  grid.rect(inch(x), inch(3.4), inch(width), inch(height), just = c("centre", "top"),
+            gp = gpar(fill = NA, col = "#9FAAB5"))
+}
+view("Tissue", 2.475, 4.35, 3.34, 46, 222, left[2] - 50)
+view("Region", 6.825, 4.05, 3.34, left[2], top[2] + 72, deck$width[2])
+view("Detail", 10.35, 2.7, 2.7, left[3], top[3], deck$width[3])
+# Join each red square's right corners to the next crop's left corners, in inches.
+connect <- function(x, y, next_x, next_bottom) {
+  grid.segments(inch(x), inch(y), inch(next_x), inch(c(3.4, next_bottom)),
+                gp = gpar(col = "#DC1C1C", lwd = 1))
+}
+connect(3.155, c(1.73, 1.67), 4.8, 0.06)
+connect(6.99, c(2.24, 0.975), 9, 0.7)
+grid.text("Transcripts per cell (log\u2081\u2080)", inch(10.35), inch(0.55), gp = gpar(fontsize = 12, col = muted))
+grid.raster(matrix(grDevices::hcl.colors(256, "viridis"), nrow = 1), inch(10.35), inch(0.34),
+            inch(2.7), inch(0.13), interpolate = FALSE)
+grid.text(sprintf(c("\u2264 %.2f", "\u2265 %.2f"), fill_range), inch(c(9.26, 11.44)), inch(0.13),
           gp = gpar(fontsize = 11, col = muted))
 dev.off()
 
@@ -664,69 +470,42 @@ point_manifests <- file.path(paper_dir, "outputs/package_benchmarks", point_dirs
 for (i in seq_along(point_runs)) {
   require_publication_candidate(point_manifests[[i]], point_runs[[i]])
 }
-runtime_summary <- summarise_runtime(point_runs)
-
-# No selection of the faster order regime: every planned replicate contributes.
-# The transport contrast the text headlines is drawn in one hue: rDeckgl with
-# JSON rows (dashed) against the DuckDB-exported Arrow file (solid). vitessceR is
-# the external comparator; plotly SVG and the Mosaic backends remain in the
-# text, supplement and evidence tables. Six entries, two legend rows; the
-# caption names the same six series.
 startup_map <- c(
   ggplot2 = "ggplot2 PNG",
   plotly_webgl = "plotly WebGL",
-  vitessce = "vitessceR",
+  vitessce = "vitessceR (startup only)",
   rdeckgl = "rDeckgl (JSON rows)",
   rdeckgl_arrow = "rDeckgl (Arrow file)",
-  dbvisuals = "dbVisuals R viewer"
+  dbvisuals = "dbVisuals (R widget)"
 )
-panel_gpu_benchmark <- make_runtime_plot(
-  runtime_summary,
-  method_map = startup_map,
-  color_map = c(
-    "ggplot2 PNG" = "#D55E00",
-    "plotly WebGL" = "#8C6D31",
-    "vitessceR" = "#CC79A7",
-    "rDeckgl (JSON rows)" = "#0072B2",
-    "rDeckgl (Arrow file)" = "#0072B2",
-    "dbVisuals R viewer" = "#009E73"
-  ),
-  dashed = "rDeckgl (JSON rows)",
-  title = "Startup",
-  legend_rows = 2
-)
+panel_startup <- make_benchmark_plot(point_runs, total_ms / 1000, startup_map,
+                                     "Startup time (s)", c(1e3, 1e4, 1e5, 1e6, 5e6, 2e7), c(0.1, 1, 10, 50))
 
 memory_run <- file.path(paper_dir, "outputs/package_benchmarks/memory/memory_raw.csv")
 memory_manifest <- jsonlite::read_json(file.path(dirname(memory_run), "manifest.json"), simplifyVector = TRUE)
 require_publication_candidate(file.path(dirname(memory_run), "manifest.json"), memory_run)
 stopifnot(identical(as.numeric(memory_manifest$hardware$memory_bytes), 16 * 1024^3))
-# Memory moves to Supplementary Figure S1 (R process and browser side by side).
+# group_peak_bytes is the largest simultaneous sample, not a sum of separate peaks.
+memory_map <- c(ggplot2 = "ggplot2 PNG", plotly_webgl = "plotly WebGL",
+                rdeckgl_json = "rDeckgl (JSON rows)", rdeckgl_arrow_file = "rDeckgl (Arrow file)",
+                dbvisuals_arrow_file = "dbVisuals (R widget)")
+panel_memory <- make_benchmark_plot(memory_run, group_peak_bytes / 1e9, memory_map,
+                                    "Total peak memory (GB)", c(1, 2, 5, 10, 20) * 1e6, c(0.5, 1, 2, 4, 8))
 ggsave(file.path(fig_dir, "figS1_memory.png"), make_memory_supplement_plot(memory_run),
        width = 10, height = 4.6, dpi = 300, bg = "white")
 
-linked_run <- file.path(paper_dir, "outputs/package_benchmarks/linked_selection/linked_selection_raw.csv")
-if (file.exists(linked_run)) {
-  require_publication_candidate(file.path(dirname(linked_run), "manifest.json"), linked_run)
-  panel_linked <- make_linked_plot(linked_run)
-} else {
-  # A promoted set without the linked-selection stage (before the October 2026
-  # run set) still builds, with a visible placeholder.
-  warning("linked-selection run not promoted; panel D (right) is a placeholder", call. = FALSE)
-  panel_linked <- make_pending_plot("Brush to linked update", "[linked-selection run pending]")
-}
+legend <- get_legend(panel_startup + theme(legend.position = "bottom"))
 benchmarks <- ggdraw() +
-  draw_plot(plot_grid(panel_gpu_benchmark, panel_linked, nrow = 1),
-            x = 0.015, y = 0.10, width = 0.97, height = 0.79) +
-  draw_label("D", x = 0.015, y = 0.99, hjust = 0, vjust = 1, size = 15, fontface = "bold") +
-  draw_label("R-workflow benchmarks", x = 0.06, y = 0.99, hjust = 0, vjust = 1, size = 14, colour = "#526477") +
-  draw_label("Medians with quartile ribbons.  Right: solid, linked histogram; dashed, map; each page's first brush excluded",
-             x = 0.5, y = 0.035, size = 11, colour = "#526477")
+  draw_plot(plot_grid(panel_startup, panel_memory, nrow = 1),
+            x = 0.015, y = 0.12, width = 0.97, height = 0.81) +
+  draw_plot(legend, height = 0.12) +
+  draw_label("D", x = 0.015, y = 0.99, hjust = 0, vjust = 1, size = 15, fontface = "bold")
 ggsave(panel_d, benchmarks, width = 12, height = 4, dpi = 300, bg = "white")
 out_path <- file.path(fig_dir, "fig1_application_overview.png")
 image_write(image_append(image_read(c(panel_a_png, panel_b, panel_c, panel_d)), stack = TRUE), out_path)
 
 cat("Saved ", out_path, "\n", sep = "")
-inputs <- c(point_runs, memory_run, if (file.exists(linked_run)) linked_run,
+inputs <- c(point_runs, memory_run,
   file.path(paper_dir, "outputs/examples/panel_b_points.csv"),
   file.path(paper_dir, "outputs/examples/atera_cell_summary/atera_cell_transcript_summary.parquet"),
   deckgl_hierarchical_png,

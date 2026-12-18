@@ -38,13 +38,13 @@ A fresh R process was used for each size and replicate during benchmarking. Work
 For \texttt{vitessceR}, the CSV format was used instead of AnnData-Zarr.
 
 \section{Memory Usage}
-Each workflow ran in a fresh R process. DuckDB was limited to 2~GB of memory usage (\MemoryReplicates{} replicates per size). We recorded peak R memory from the operating system and sampled the browser process every 50~ms (Figure~\ref{fig:memory}). Runs exceeding \MemoryGuardGiB{}~GiB memory usage or \MemoryWallSeconds{} seconds were stopped.
+Each workflow ran in a fresh R process. DuckDB was limited to 2~GB of memory usage (\MemoryReplicates{} replicates per size). We recorded peak R memory from the operating system and sampled the browser process group approximately every 50~ms (Figure~\ref{fig:memory}). Runs exceeding \MemoryGuardGiB{}~GiB memory usage or \MemoryWallSeconds{} seconds were stopped.
 
-We compared total memory using simultaneous samples, not the sum of separate peaks. Only at 20 million points did \texttt{ggplot2} (\MemStaticTwentyMillion{}~GB) use more memory than either Arrow workflow including its browser.
+Figure~1D shows the highest combined memory use recorded in a single sample for each run, summarized across replicates. Figure~\ref{fig:memory} shows separate process peaks, which may occur at different times.
 
 \noindent\begin{minipage}{\linewidth}
 \centering
-\includegraphics[width=0.8\textwidth]{figS1_memory.png}
+\includegraphics[width=0.72\textwidth]{figS1_memory.png}
 \captionof{figure}{Peak memory per workflow in the R process and in the browser (medians of \MemoryReplicates{} replicates). Crosses mark runs stopped by a guard. Static export used no browser. For native mode in \texttt{rMosaic} we measured widget construction in R.}
 \label{fig:memory}
 \end{minipage}
@@ -60,10 +60,26 @@ We drew 500 to 100{,}000 synthetic polygons with 32 vertices each through seven 
 \end{center}
 
 \section{Linked selection}
-We brushed a histogram of $x$ to filter a linked histogram of $y$. In \texttt{dbVisuals}, the selection also updated a deck.gl point map. These timings characterize the respective workflows rather than identical computational workloads. The \texttt{dbVisuals} viewer used DuckDB-Wasm. We tested \texttt{rMosaic} with DuckDB-Wasm and with native DuckDB queried through Shiny.
+In the \texttt{dbVisuals} R widget with DuckDB-Wasm, we brushed a histogram of $x$ to filter a linked histogram of $y$ and a deck.gl point map (Table~\ref{tab:linked}).
 
-For each size and workflow, eight brushes were drawn on each of \LinkedReplicates{} pages in headless Chromium. Timing began at the last pointer movement. We used the animation frame after the final histogram update and the end of the map draw as estimates of when each view changed. We report medians across brushes after the first on each page. For both views linked together, we used the later update per brush.
+For each size, eight brushes were drawn on each of \LinkedReplicates{} pages in headless Chromium. Timing began at the last pointer movement. We used the animation frame after the final histogram update and the end of the map draw as estimates of when each view changed. We report the median time to the later of the two updates per brush, excluding the first brush on each page.
 
-The \texttt{rMosaic} brush selected whole bins; \texttt{dbVisuals} used the selected range of $x$. We checked counts against each selection in DuckDB. Map counts exactly matched. Histogram counts were within the two-pixel tolerance.
+We checked counts against each selection in DuckDB. Map counts exactly matched. Histogram counts were within the two-pixel tolerance.
+
+\begin{center}
+\captionof{table}{Time for both linked views to update in \texttt{dbVisuals}.}
+\label{tab:linked}
+\small
+\begin{tabular}{rr}
+\hline
+Number of points & Median update time (ms) \\
+\hline
+100,000 & \LinkedDbvisBothHundredThousand{} \\
+1,000,000 & \LinkedDbvisBothMillion{} \\
+5,000,000 & \LinkedDbvisBothFiveMillion{} \\
+20,000,000 & \LinkedDbvisBothTwentyMillion{} \\
+\hline
+\end{tabular}
+\end{center}
 
 \end{document}

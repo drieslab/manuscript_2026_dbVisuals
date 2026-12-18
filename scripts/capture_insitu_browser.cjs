@@ -14,16 +14,12 @@ const viewerSource = path.resolve(__dirname, '../../dbVisuals/dbVisuals2/r-packa
 const {chromium} = require(require.resolve('playwright', {paths: [benchmarkRepo]}));
 const {tableFromIPC} = require(require.resolve('apache-arrow', {paths: [viewerSource]}));
 
-// Second screenshot of the same widget for the figure's panel C. The red ROI
-// rectangles and connector lines that show where each view comes from are
-// kept, the lines thinned; the heavy red borders around the two inset views
-// become hairline grey frames. The borders are made transparent rather than
-// removed, and the frame is an outline, so the layout stays exactly that of
-// the screenshot above.
+// Panel C crops the views separately. Keep the ROI polygons but hide the
+// connectors and use grey outlines without changing the widget layout.
 async function captureClean(page, widget, root) {
   await page.evaluate(() => {
     const grey = '#6b7280';
-    document.querySelectorAll('.mosaic_gl-root svg line').forEach(l => { l.style.strokeWidth = '1.5'; });
+    document.querySelectorAll('.mosaic_gl-root svg line').forEach(l => { l.style.display = 'none'; });
     document.querySelectorAll('.mosaic_gl-root .mosaic_gl-deckgl-slot').forEach(s => {
       if (getComputedStyle(s).borderTopWidth === '0px') return;
       s.style.borderColor = 'transparent';
@@ -63,6 +59,7 @@ async function main() {
     const height = Math.max(expected.main_panel_px + 80, expected.detail_panel_px + 240);
     const context = await browser.newContext({viewport: {width, height}, deviceScaleFactor: scale});
     const page = await context.newPage();
+    page.setDefaultTimeout(150000);
     const errors = [];
     page.on('pageerror', e => errors.push(String(e)));
     page.on('requestfailed', r => errors.push(r.url() + ': ' + r.failure()?.errorText));
@@ -109,19 +106,24 @@ async function main() {
     // Cached Arrow scalars must equal an independent decode of the shipped IPC.
     const html = await fs.readFile(path.join(root, 'insitu.html'), 'utf8');
     const payload = JSON.parse(html.match(/<script type="application\/json"[^>]*>(.*?)<\/script>/s)[1]).x;
-    const cachedScalars = await page.evaluate(() => Object.fromEntries(
-      Object.entries(Object.values(window.__mosaic_glInstances)[0].data)
-        .filter(([, v]) => v.encoding === 'arrow' && v.arrowTable)
-        .map(([name, v]) => [name, v.arrowTable.schema.fields.map(f => ({name: f.name, values: Array.from(v.arrowTable.getChild(f.name))}))])));
     let scalarsCompared = 0;
+    state.cachedArrowScalarCounts = {};
     for (const env of payload.dataEnv.filter(e => e.encoding === 'arrow' && e.bytes)) {
       const table = tableFromIPC(Buffer.from(env.bytes, 'base64'));
-      const reference = table.schema.fields.map(f => ({name: f.name, values: Array.from(table.getChild(f.name))}));
-      assert.deepEqual(cachedScalars[env.name], reference, env.name + ': cached Arrow must retain all original values');
-      scalarsCompared += reference.reduce((n, f) => n + f.values.length, 0);
+      const fields = await page.evaluate(name => Object.values(window.__mosaic_glInstances)[0]
+        .data[name].arrowTable.schema.fields.map(f => f.name), env.name);
+      assert.deepEqual(fields, table.schema.fields.map(f => f.name));
+      for (const field of fields) {
+        const actual = await page.evaluate(([name, key]) => Array.from(Object.values(window.__mosaic_glInstances)[0]
+          .data[name].arrowTable.getChild(key)), [env.name, field]);
+        assert.equal(actual.length, table.numRows, env.name + ':' + field + ' incomplete column');
+        assert.deepEqual(actual, Array.from(table.getChild(field)), env.name + ':' + field);
+        scalarsCompared += actual.length;
+      }
+      state.cachedArrowScalarCounts[env.name] = fields.length * table.numRows;
     }
     state.cachedArrowMatchesIPC = true;
-    state.cachedArrowScalarCounts = Object.fromEntries(Object.entries(cachedScalars).map(([name, fields]) => [name, fields.reduce((n, f) => n + f.values.length, 0)]));
+    console.log('Arrow scalars verified:', scalarsCompared);
     state.arrowScalarsCompared = scalarsCompared;
     assert.equal(state.data.polys, expected.centroids);
     assert.equal(state.data.transcripts, expected.transcripts);

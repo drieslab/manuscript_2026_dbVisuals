@@ -78,111 +78,88 @@ Received: Date Month 2026. Revised received: Date Month 2026. Accepted: Date Mon
    The Author(s) 2026. Copyright and licence statements to be updated by the publisher during production.
 2 Bioinformatics, 2026, Volume XX, Issue X
 
-multilayer spatial scenes, including GeoArrow geometry (Dunnington        inside the brush (Figure 1B). The dbVisuals R viewer renders the 10x
-et al., 2025; geoarrow/deck.gl-layers, 2023). rMosaic (Rizvanov et al.,   Genomics Atera FFPE Human Breast Cancer preview dataset (10x
-2026b) links charts through Mosaic (Heer and Moritz, 2024). It            Genomics, 2026) from its GiottoDB database. The tissue view shows
-can query DuckDB in R through Shiny or use DuckDB-Wasm in                 170,057 cell polygons (4.2 million vertices) and centroids. Cell colours
-the browser. The dbVisuals R package adds mosaic gl(), which              summarize 501 million cell-assigned gene transcripts with quality
-combines deck.gl panels and Mosaic views in one widget sharing one        scores of at least 20. The insets reuse 164,794 transcripts loaded for
-DuckDB-Wasm instance and one selection.                                   cells intersecting the initial region, with a margin around those cells
-   The dbVisuals R viewer, rDeckgl and the DuckDB-Wasm backend            (Figure 1C).
-of rMosaic all support Apache Arrow files. DuckDB can export
-query results directly to Arrow IPC files, bypassing the slower JSON
-workflow tested with rDeckgl.                                                                         Discussion
-                                                                          The dbVisuals R viewer links spatial and statistical views without
-                              Results                                     requiring R to redraw the map after each selection. For rDeckgl,
-                              Startup                                     startup with JSON was slower than static PNG export at every tested
-                                                                          size. With a DuckDB-exported Arrow file, startup was faster from
-We measured the time to build and save a scatterplot from a DuckDB        50,000 points onward. This reduces memory use in R but shifts work
-table and, for interactive views, to draw it in a fresh headless          to the browser. The rMosaic backend in native mode requires the
-Chromium page (5 replicates per size; Supplementary Section S2).          R session’s DuckDB table. In contrast, the Wasm backend ships the
-At 1 million points, median startup was 1.68 s for ggplot2, 2.97 s        table to the browser, which can help researchers share visualizations
-for plotly WebGL (Sievert, 2020), 1.53 s for vitessceR and 7.39 s         with collaborators without familiarity with R. All measurements
-for rDeckgl with JSON. With Arrow files, median startup was 0.24 s        come from one 16 GiB laptop (ANGLE (Apple, Apple M4, OpenGL
-for rDeckgl and 0.97 s for the dbVisuals R viewer. At 20 million          4.1)). The GPU rendered visualizations in headless Chromium, with
-points, median startup was 28.05 s for ggplot2, 1.17 s for rDeckgl        synthetic tables and scripted brushes.
-with Arrow and 2.49 s for the dbVisuals R viewer (Figure 1D, left).
-At 5 million points, the largest size tested with vitessceR, its CSV
-workflow took 6.13 s, including 5.89 s in the browser.
-                                                                                                  Data availability
-  At 5 million points, median peak R memory was 0.31 GB for
-rDeckgl with Arrow and 0.32 GB for dbVisuals, compared with               The benchmark repository contains the scripts and environment used
-0.96 GB for ggplot2 and 4.47 GB for rDeckgl with JSON. The two            for the measurements. The manuscript repository contains the raw
-Arrow workflows also used 0.99 and 1.35 GB in the browser process         results, figure code and verification scripts. We benchmarked the
-group, respectively (Supplementary Section S3, Figure S1).                dbVisuals R viewer and captured Figure 1C using version 0.1.0 before
-                                                                          its CRAN release (commit 7f6eb52). Figure 1B shows Canvas at
-                          Linked selection                                commit 29401617. The 10x dataset is public under CC BY 4.0 (10x
-                                                                          Genomics, 2026); the Vizgen MERFISH data is distributed with
-We selected a range in a histogram of x and measured how long the
-                                                                          GiottoData, and the sampled coordinates of Figure 1B accompany
-linked histogram of y took to update. The dbVisuals viewer also
-                                                                          the figure code.
-updated a map. Map counts matched DuckDB exactly. Histogram
-counts sometimes differed, but stayed within a two-pixel tolerance at
-each brush edge (Supplementary Section S5).
-   At 20 million points, median histogram updates took 67 ms                                     Conflict of interest
-with native DuckDB and 67 ms with DuckDB-Wasm in rMosaic.
-                                                                          The authors declare no competing interests.
-In dbVisuals, the histogram took 233 ms and the map 421 ms
-(Figure 1D, right). These medians exclude the first brush, when the
-map took 639 ms.
-                                                                                               Author contributions
-                        Polygon geometry                                  T.R. and E.C.R. implemented the R software packages. T.R.
-For cell polygon boundaries, the fastest of seven rDeckgl geometry        designed and executed benchmarks, generated figures and drafted
-pathways (inline Parquet with WKB geometry) drew 100,000                  the manuscript. E.C.R. mentored development and co-designed the
-synthetic 32-vertex polygons in 2.17 s, comparable to a static ggplot2    methodology. R.D. supervised the project, guided integration with
-PNG (2.38 s; Supplementary Section S4).                                   the Giotto ecosystem and revised the manuscript.
+multilayer spatial scenes, including GeoArrow geometry (Dunnington         cells intersecting the initial region, with a margin around those cells
+et al., 2025; geoarrow/deck.gl-layers, 2023). rMosaic (Rizvanov et al.,    (Figure 1C).
+2026b) links charts through Mosaic (Heer and Moritz, 2024). It
+can query DuckDB in R through Shiny or use DuckDB-Wasm in
+                                                                                                       Discussion
+the browser. The dbVisuals R package adds mosaic gl(), which
+combines deck.gl panels and Mosaic views in one widget sharing one         The dbVisuals R viewer links spatial and statistical views without
+DuckDB-Wasm instance and one selection.                                    requiring R to redraw the map after each selection. For rDeckgl,
+   The dbVisuals R viewer, rDeckgl and the DuckDB-Wasm backend             startup with JSON was slower than static PNG export at every tested
+of rMosaic all support Apache Arrow files. DuckDB can export               size. With a DuckDB-exported Arrow file, startup was faster from
+query results directly to Arrow IPC files, bypassing the slower JSON       50,000 points onward. This reduces memory use in R but shifts work
+workflow tested with rDeckgl.                                              to the browser. The rMosaic backend in native mode requires the
+                                                                           R session’s DuckDB table. In contrast, the Wasm backend ships the
+                                                                           table to the browser, which can help researchers share visualizations
+                               Results                                     with collaborators without familiarity with R. All measurements
+                       Startup and memory                                  come from one 16 GiB laptop (ANGLE (Apple, Apple M4, OpenGL
+                                                                           4.1)). The GPU rendered visualizations in headless Chromium, with
+We measured the time to build and save a scatterplot from a DuckDB         synthetic tables and scripted brushes.
+table and, for interactive views, to draw it in a fresh headless
+Chromium page (5 replicates per size; Supplementary Section S2).
+At 1 million points, median startup was 1.68 s for ggplot2, 2.97 s                                 Data availability
+for plotly WebGL (Sievert, 2020), 1.53 s for vitessceR and 7.39 s          The benchmark repository contains the scripts and environment used
+for rDeckgl with JSON. With Arrow files, median startup was 0.24 s         for the measurements. The manuscript repository contains the raw
+for rDeckgl and 0.97 s for the dbVisuals R viewer. At 20 million           results, figure code and verification scripts. We benchmarked the
+points, median startup was 28.05 s for ggplot2, 1.17 s for rDeckgl         dbVisuals R viewer and captured Figure 1C using version 0.1.0 before
+with Arrow and 2.49 s for the dbVisuals R viewer (Figure 1D, left).        its CRAN release (commit 7f6eb52). Figure 1B shows Canvas at
+At 5 million points, the largest size tested with vitessceR, its CSV       commit 29401617. The 10x dataset is public under CC BY 4.0 (10x
+workflow took 6.13 s, including 5.89 s in the browser.                     Genomics, 2026); the Vizgen MERFISH data is distributed with
+  Both Arrow workflows used less R memory than ggplot2 at                  GiottoData, and the sampled coordinates of Figure 1B accompany
+5 million points (Supplementary Figure S1). Including browser              the figure code.
+memory, both used more memory than ggplot2 through 10 million
+points and less at 20 million (Figure 1D, right).
+                                                                                                 Conflict of interest
+                          Linked selection                                 The authors declare no competing interests.
+
+At 20 million points, the dbVisuals R widget updated both the
+linked histogram and the spatial map in a median of 421 ms after                                Author contributions
+the last brush movement, excluding the first brush on each page
+                                                                           T.R. and E.C.R. implemented the R software packages. T.R.
+(Supplementary Section S5).
+                                                                           designed and executed benchmarks, generated figures and drafted
+                                                                           the manuscript. E.C.R. mentored development and co-designed the
+                         Polygon geometry                                  methodology. R.D. supervised the project, guided integration with
+For cell polygon boundaries, the fastest of seven rDeckgl geometry         the Giotto ecosystem and revised the manuscript.
+pathways (inline Parquet with WKB geometry) drew 100,000
+synthetic 32-vertex polygons in 2.17 s, comparable to a static ggplot2
+                                                                                                 Acknowledgements
+PNG (2.38 s; Supplementary Section S4).
+                                                                           The authors thank members of the Dries Lab for feedback on
+                        Biological use case                                visualization workflows and benchmark design. We also acknowledge
+                                                                           the open-source communities behind Mosaic, deck.gl, Arrow,
+We use two spatial omics datasets represented through GiottoDB.            GeoArrow and DuckDB. The authors used AI tools for code and
+Canvas, running standalone on DuckDB-Wasm, links a deck.gl                 manuscript editing and take responsibility for the final text and code.
+spatial map and a Mosaic histogram of Vizgen MERFISH transcript
+coordinates for four genes from the GiottoData Vizgen mini dataset,
+sampled to 3,500 points for legibility. Brushing the map highlighted                                   References
+475 transcripts. The histogram total matched an independent count          Wickham,H. (2016) ggplot2: Elegant Graphics for Data Analysis.
+inside the brush (Figure 1B). The dbVisuals R viewer renders the 10x          Springer-Verlag, New York.
+Genomics Atera FFPE Human Breast Cancer preview dataset (10x               Sievert,C. (2020) Interactive Web-Based Data Visualization with
+Genomics, 2026) from its GiottoDB database. The tissue view shows             R, plotly, and shiny. CRC Press.
+170,057 cell polygons (4.2 million vertices) and centroids. Cell colours   Heer,J. and Moritz,D. (2024) Mosaic: An architecture for
+summarize 501 million cell-assigned gene transcripts with quality             scalable & interoperable data views. IEEE Transactions on
+scores of at least 20. The insets reuse 164,794 transcripts loaded for        Visualization and Computer Graphics, 30, 436–446.
+                                                                                                                                 Bioinformatics, 2026, Volume XX, Issue X                 3
 
 
-                        Biological use case
-                                                                                                Acknowledgements
-We use two spatial omics datasets represented through GiottoDB.
-Canvas, running standalone on DuckDB-Wasm, links a deck.gl                The authors thank members of the Dries Lab for feedback on
-spatial map and a Mosaic histogram of Vizgen MERFISH transcript           visualization workflows and benchmark design. We also acknowledge
-coordinates for four genes from the GiottoData Vizgen mini dataset,       the open-source communities behind Mosaic, deck.gl, Arrow,
-sampled to 3,500 points for legibility. Brushing the map highlighted      GeoArrow and DuckDB. The authors used AI tools for code and
-475 transcripts. The histogram total matched an independent count         manuscript editing and take responsibility for the final text and code.
-                                                                                                                                   Bioinformatics, 2026, Volume XX, Issue X                  3
 
 
-
-
-Figure 1 Overview, spatial example and R-workflow benchmarks. (A) Input data (GiottoDB and dbverse databases; Arrow, Parquet and GeoArrow files) reach dbVisuals through
-the no-code Canvas web app or from R and are drawn by Mosaic and deck.gl, also wrapped by the CRAN packages rMosaic and rDeckgl. (B) Canvas, where users import data, add
-views and link selections; brushed Vizgen MERFISH transcripts appear gold in the map and blue in the histogram. (C) R-viewer capture of the 10x Atera WTA FFPE breast cancer
-preview (10x Genomics, 2026), showing the tissue section with Region and Detail views inset at successively higher magnification, both drawing individual transcripts; red rectangles
-and lines mark where each view originates; the viewer’s selection controls are hidden and its inset frames redrawn in thin grey for this capture. Cell fill encodes log10 transcripts per cell,
-clipped at the 2nd and 98th percentiles. (D) Left: startup time for a single scatterplot, including construction, export and, for interactive views, browser completion. Right: time from
-the last pointer movement to the linked histogram update (solid) and the dbVisuals map update (dashed), excluding each page’s first brush. The two rMosaic series overlap; rings
-indicate native DuckDB. The dotted line marks 100 ms for reference (Heer and Moritz, 2024). Points show medians and bands show interquartile ranges. These benchmarks evaluate
-R workflows, not Canvas.
+Figure 1 Overview, spatial example and R-workflow benchmarks. (A) Input data (GiottoDB and dbverse databases; Arrow, Parquet and GeoArrow files) reach dbVisuals through the
+no-code Canvas web app or from R and are drawn by Mosaic and deck.gl, also wrapped by the CRAN packages rMosaic and rDeckgl. (B) Canvas, where users import data, add views
+and link selections; brushed Vizgen MERFISH transcripts appear gold in the map and blue in the histogram. (C) Crops from the R viewer of the 10x Atera WTA FFPE breast cancer
+preview (10x Genomics, 2026), showing the tissue at three magnifications. Red rectangles mark the areas enlarged in the next view. Region and Detail show individual transcripts. Cell
+fill encodes log10 transcripts per cell, clipped at the 2nd and 98th percentiles. (D) Left: scatterplot startup time, including export and, for interactive views, browser rendering. Right:
+peak memory across all processes in each workflow, sampled together. Both plots use logarithmic axes. Points show medians and bands show interquartile ranges for completed runs.
+In the memory tests, rDeckgl with JSON exceeded the memory limit at 10 and 20 million points, and plotly timed out at 20 million.
 4 Bioinformatics, 2026, Volume XX, Issue X
 
-                          References                                 Marconato,L. et al. (2025) SpatialData: an open and universal
-                                                                        data framework for spatial omics. Nature Methods, 22, 58–62.
-Wickham,H. (2016) ggplot2: Elegant Graphics for Data Analysis.
-                                                                     Fernandez,N. et al.       (2026) Celldega:    integrated toolkit
-    Springer-Verlag, New York.
-                                                                        for visualization and analysis of spatial data. bioRxiv,
-Sievert,C. (2020) Interactive Web-Based Data Visualization with
-                                                                        doi:10.64898/2026.08.13.744672.
-    R, plotly, and shiny. CRC Press.
-                                                                     Cooley,D. (2025) mapdeck: Interactive Maps Using ’Mapbox GL
-Heer,J. and Moritz,D. (2024) Mosaic: An architecture for
-                                                                        JS’ and ’Deck.gl’. R package version 0.3.6. https://CRAN.
-    scalable & interoperable data views. IEEE Transactions on
-                                                                        R-project.org/package=mapdeck.
-    Visualization and Computer Graphics, 30, 436–446.
-                                                                     Kuethe,S. (2023) deckgl: An R Interface to ’deck.gl’. R package
-vis.gl (2025) deck.gl: WebGL2 powered visualization framework.
-                                                                        version 0.3.0. https://CRAN.R-project.org/package=deckgl.
-    OpenJS Foundation. https://deck.gl.
-                                                                     Barron,K. (2026) lonboard: Fast, interactive geospatial data
-Raasveldt,M. and Mühleisen,H. (2020) Data management for data
-                                                                        visualization in Jupyter. Python package version 0.17.0. https:
-    science–towards embedded analytics. In: CIDR 2020.
-                                                                        //github.com/developmentseed/lonboard.
-Kohn,A. et al. (2022) DuckDB-Wasm: Fast analytical processing
+vis.gl (2025) deck.gl: WebGL2 powered visualization framework.        Kuethe,S. (2023) deckgl: An R Interface to ’deck.gl’. R package
+    OpenJS Foundation. https://deck.gl.                                 version 0.3.0. https://CRAN.R-project.org/package=deckgl.
+Raasveldt,M. and Mühleisen,H. (2020) Data management for data        Barron,K. (2026) lonboard: Fast, interactive geospatial data
+    science–towards embedded analytics. In: CIDR 2020.                  visualization in Jupyter. Python package version 0.17.0. https:
+Kohn,A. et al. (2022) DuckDB-Wasm: Fast analytical processing           //github.com/developmentseed/lonboard.
     for the web. Proceedings of the VLDB Endowment, 15, 3574–
     3577.
 Dunnington,D., Barron,K. and Van den Bossche,J. (2025)
@@ -231,4 +208,12 @@ Keller,M.S. et al. (2025) Vitessce: integrative visualization of
 Pielawski,N. et al. (2023) TissUUmaps 3: improvements in
     interactive visualization, exploration, and quality assessment
     of large-scale spatial omics data. Heliyon, 9, e15306.
+Marconato,L. et al. (2025) SpatialData: an open and universal
+    data framework for spatial omics. Nature Methods, 22, 58–62.
+Fernandez,N. et al.         (2026) Celldega:     integrated toolkit
+    for visualization and analysis of spatial data. bioRxiv,
+    doi:10.64898/2026.08.13.744672.
+Cooley,D. (2025) mapdeck: Interactive Maps Using ’Mapbox GL
+    JS’ and ’Deck.gl’. R package version 0.3.6. https://CRAN.
+    R-project.org/package=mapdeck.
 
