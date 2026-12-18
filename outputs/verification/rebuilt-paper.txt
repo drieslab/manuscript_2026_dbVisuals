@@ -1,13 +1,13 @@
-    Bioinformatics, 2026, pp. 1–4
-    DOI added during production
-    Advance Access Publication Date: TBD
-    Application Note
+   Bioinformatics, 2026, pp. 1–4
+   DOI added during production
+   Advance Access Publication Date: TBD
+   Application Note
 
 
 
 
-    dbVisuals: interactive, database-backed visualization of
-                    spatial omics data in R
+   dbVisuals: interactive, database-backed visualization of
+                   spatial omics data in R
                                       Timur Rizvanov,1,2,† Edward C. Ruiz3,4,† and Ruben Dries4,5,∗
 
                                                        1
@@ -72,10 +72,8 @@ practical at millions of spatial features. dbVisuals extends the                
                                                                                                 wraps deck.gl (vis.gl, 2025) for GPU rendering of points, polygons and
 
 
-
-©
 Received: Date Month 2026. Revised received: Date Month 2026. Accepted: Date Month 2026
-   The Author(s) 2026. Copyright and licence statements to be updated by the publisher during production.
+© The Author(s) 2026. Copyright and licence statements to be updated by the publisher during production.
 2 Bioinformatics, 2026, Volume XX, Issue X
 
 multilayer spatial scenes, including GeoArrow geometry (Dunnington        inside the brush (Figure 1B). The dbVisuals R viewer renders the 10x
