@@ -1,13 +1,13 @@
-   Bioinformatics, 2026, pp. 1–4
-   DOI added during production
-   Advance Access Publication Date: TBD
-   Application Note
+    Bioinformatics, 2026, pp. 1–4
+    DOI added during production
+    Advance Access Publication Date: TBD
+    Application Note
 
 
 
 
-   dbVisuals: interactive, database-backed visualization of
-                   spatial omics data in R
+    dbVisuals: interactive, database-backed visualization of
+                       spatial omics data
                                       Timur Rizvanov,1,2,† Edward C. Ruiz3,4,† and Ruben Dries4,5,∗
 
                                                        1
@@ -29,7 +29,7 @@
 
                                                                                        Abstract
 Summary: High-resolution spatial omics technologies are generating large datasets that challenge exploratory visualization. We present dbVisuals,
-a visualization workspace for tabular data that builds linked views over DuckDB databases in R. We demonstrate dbVisuals on real-world Vizgen
+a visualization workspace for building linked views of DuckDB tables in the browser or from R. We demonstrate dbVisuals on real-world Vizgen
 MERFISH and 10x Genomics Atera datasets. In benchmarks with 20 million synthetic points, median plot startup was 11.3-fold faster with the
 dbVisuals R viewer than with ggplot2.
 Availability and Implementation: dbVisuals 0.1.0, rDeckgl and rMosaic are available on CRAN under the MIT license. Source: https:
@@ -72,8 +72,10 @@ practical at millions of spatial features. dbVisuals extends the                
                                                                                                 wraps deck.gl (vis.gl, 2025) for GPU rendering of points, polygons and
 
 
+
+©
 Received: Date Month 2026. Revised received: Date Month 2026. Accepted: Date Month 2026
-© The Author(s) 2026. Copyright and licence statements to be updated by the publisher during production.
+   The Author(s) 2026. Copyright and licence statements to be updated by the publisher during production.
 2 Bioinformatics, 2026, Volume XX, Issue X
 
 multilayer spatial scenes, including GeoArrow geometry (Dunnington        inside the brush (Figure 1B). The dbVisuals R viewer renders the 10x

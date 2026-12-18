@@ -1,5 +1,5 @@
 {
-  "built_utc": "2026-12-18T00:37:44.505978+00:00",
+  "built_utc": "2026-12-18T02:28:06.858652+00:00",
   "pdf": "application_note_draft.pdf",
   "pages": 4,
   "body_headings_verified": [
@@ -12,7 +12,7 @@
     "data availability",
     "references"
   ],
-  "pdf_sha256": "1fc0a84688e850f23fb3b911e7a5220c0d259760692cde892e016b0bb8371fef",
+  "pdf_sha256": "33c38785c194d0b0d49ea4f81d31df84ce480343213fd404ae8bb62218d61d56",
   "run_started_utc": {
     "geometry": "2026-10-16T06:09:33Z",
     "geometry_static": "2026-10-16T06:33:19Z",
@@ -25,10 +25,10 @@
   },
   "supplement": "supplementary.pdf",
   "supplement_pages": 2,
-  "supplement_sha256": "e4d3a54148752bfd5008326b3013e2d6b9b793b098f18877268b7e55475687ee",
+  "supplement_sha256": "4eb0fef95c8b1b4d8bb983d1dc57fca6d163aa43aed89612c33549e291b172e2",
   "preprint": "preprint.pdf",
   "preprint_pages": 6,
-  "preprint_sha256": "e6eedf7115829bd147c135202cf8e9920632824fb0c98b358c6d7b6b2fc46d03",
+  "preprint_sha256": "ba9f8f2c558e9533d4a9f2c4200c28abe453d702db09cd8ff15d25418745b9cd",
   "figure_md5": "c28356c29d9a0ffbb7b207440751d99f",
   "evidence_sha256": "34e355581d38eba067d31351cbf3bc8e87d16dbd766f106f8ec9ff1c718c04ae",
   "visual_review": "required separately; not inferred from compilation"

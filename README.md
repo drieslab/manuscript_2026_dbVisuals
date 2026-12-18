@@ -1,4 +1,4 @@
-# dbVisuals: interactive, database-backed visualization of spatial omics data in R
+# dbVisuals: interactive, database-backed visualization of spatial omics data
 
 [Preprint](preprint.pdf) · [Supplementary material](supplementary.pdf) · [Application note](application_note_draft.pdf)
 
@@ -10,6 +10,6 @@ Related repositories: [dbVisuals](https://github.com/dbverse-org/dbVisuals) · [
 
 ## Citation
 
-Rizvanov, T., Ruiz, E. C., & Dries, R. (2026). *dbVisuals: interactive, database-backed visualization of spatial omics data in R*. [Manuscript](preprint.pdf).
+Rizvanov, T., Ruiz, E. C., & Dries, R. (2026). *dbVisuals: interactive, database-backed visualization of spatial omics data*. [Manuscript](preprint.pdf).
 
 Timur Rizvanov and Edward C. Ruiz contributed equally as co-first authors.

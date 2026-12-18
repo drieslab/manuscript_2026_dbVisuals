@@ -3,7 +3,7 @@
 \documentclass[unnumsec,webpdf,contemporary,large]{oup-authoring-template}
 
 \graphicspath{{Fig/}{paper/Fig/}}
-\hypersetup{pdftitle={dbVisuals: interactive, database-backed visualization of spatial omics data in R},
+\hypersetup{pdftitle={dbVisuals: interactive, database-backed visualization of spatial omics data},
   pdfauthor={Timur Rizvanov, Edward C. Ruiz and Ruben Dries}}
 \input{outputs/verification/package_numbers.tex}
 
@@ -19,7 +19,7 @@
 \appnotes{Application Note}
 \firstpage{1}
 
-\title[dbVisuals: database-backed interactive visualization of spatial omics in R]{dbVisuals: interactive, database-backed visualization of spatial omics data in R}
+\title[dbVisuals: database-backed interactive visualization of spatial omics]{dbVisuals: interactive, database-backed visualization of spatial omics data}
 
 \author[1,2,$\dagger$]{Timur Rizvanov}
 \author[3,4,$\dagger$]{Edward C. Ruiz}
@@ -39,7 +39,7 @@
 \accepted{Date}{0}{2026}
 
 \abstract{%
-\textbf{Summary:} High-resolution spatial omics technologies are generating large datasets that challenge exploratory visualization. We present \texttt{dbVisuals}, a visualization workspace for tabular data that builds linked views over DuckDB databases in R. We demonstrate \texttt{dbVisuals} on real-world Vizgen MERFISH and 10x Genomics Atera datasets. In benchmarks with 20 million synthetic points, median plot startup was \DbvisTwentyMillionRatio{}-fold faster with the \texttt{dbVisuals} R viewer than with \texttt{ggplot2}.\\
+\textbf{Summary:} High-resolution spatial omics technologies are generating large datasets that challenge exploratory visualization. We present \texttt{dbVisuals}, a visualization workspace for building linked views of DuckDB tables in the browser or from R. We demonstrate \texttt{dbVisuals} on real-world Vizgen MERFISH and 10x Genomics Atera datasets. In benchmarks with 20 million synthetic points, median plot startup was \DbvisTwentyMillionRatio{}-fold faster with the \texttt{dbVisuals} R viewer than with \texttt{ggplot2}.\\
 \textbf{Availability and Implementation:} \href{https://CRAN.R-project.org/package=dbVisuals}{\texttt{dbVisuals} 0.1.0}, \texttt{rDeckgl} and \texttt{rMosaic} are available on CRAN under the MIT license. Source: \url{https://github.com/dbverse-org/dbVisuals}. The spatial views require WebGL2. Canvas and DuckDB-Wasm views need internet access to load browser components.\\
 \textbf{Benchmark code:} The benchmark scripts behind the reported runs are at \url{https://github.com/TiRizvanov/geometry-benchmark-repro}.\\
 \textbf{Contact:} \href{mailto:rdries@bu.edu}{rdries@bu.edu}\\

@@ -10,7 +10,7 @@ authors:
     given-names: Ruben
 preferred-citation:
   type: unpublished
-  title: "dbVisuals: interactive, database-backed visualization of spatial omics data in R"
+  title: "dbVisuals: interactive, database-backed visualization of spatial omics data"
   authors:
     - family-names: Rizvanov
       given-names: Timur
