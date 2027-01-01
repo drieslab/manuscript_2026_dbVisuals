@@ -9,7 +9,9 @@ authors:
   - family-names: Dries
     given-names: Ruben
 preferred-citation:
-  type: unpublished
+  type: article
+  status: preprint
+  journal: bioRxiv
   title: "dbVisuals: interactive, database-backed visualization of spatial omics data"
   authors:
     - family-names: Rizvanov
@@ -19,5 +21,6 @@ preferred-citation:
     - family-names: Dries
       given-names: Ruben
   year: 2026
-  url: https://github.com/drieslab/dbVisuals-paper
+  doi: 10.64898/2026.12.30.777593
+  url: https://www.biorxiv.org/content/10.64898/2026.12.30.777593v1
   notes: "Timur Rizvanov and Edward C. Ruiz contributed equally as co-first authors."
